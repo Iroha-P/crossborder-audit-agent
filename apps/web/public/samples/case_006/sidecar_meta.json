@@ -1,0 +1,475 @@
+{
+  "case_id": "CASE-006",
+  "brand": "LUMIGLOW",
+  "materials": [
+    {
+      "file_id": "c006_pkg",
+      "material_type": "PACKAGE_IMG",
+      "file_name": "retail_carton.png",
+      "file_url": "/samples/case_006/retail_carton.png",
+      "mime_type": "image/png",
+      "page_count": 1,
+      "page": 1,
+      "bbox": [
+        0.195,
+        0.435,
+        0.8025,
+        0.657
+      ],
+      "clarity_score": 0.97,
+      "is_legible": true,
+      "quality_issue": null,
+      "pages": [
+        {
+          "page": 1,
+          "bbox": [
+            0.195,
+            0.435,
+            0.8025,
+            0.657
+          ],
+          "clarity_score": 0.97,
+          "is_legible": true,
+          "quality_issue": null,
+          "blocks": [
+            {
+              "block_id": "Block #1",
+              "page": 1,
+              "bbox": [
+                0.1625,
+                0.25,
+                0.5,
+                0.287
+              ],
+              "quote": "LUMIGLOW",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #2",
+              "page": 1,
+              "bbox": [
+                0.165,
+                0.334,
+                0.63,
+                0.356
+              ],
+              "quote": "CLOUD HYDRATION GEL",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #3",
+              "page": 1,
+              "bbox": [
+                0.195,
+                0.435,
+                0.5925,
+                0.457
+              ],
+              "quote": "NET 50 mL / 1.69 fl. oz.",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #4",
+              "page": 1,
+              "bbox": [
+                0.195,
+                0.498,
+                0.6375,
+                0.526
+              ],
+              "quote": "Lightweight daily hydration",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #5",
+              "page": 1,
+              "bbox": [
+                0.195,
+                0.564,
+                0.4925,
+                0.592
+              ],
+              "quote": "INCI / Ingredients:",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #6",
+              "page": 1,
+              "bbox": [
+                0.195,
+                0.63,
+                0.8025,
+                0.657
+              ],
+              "quote": "Aqua, Glycerin, Hydroxyethylcellulose",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #7",
+              "page": 1,
+              "bbox": [
+                0.1875,
+                0.802,
+                0.41875,
+                0.814
+              ],
+              "quote": "SKU-US-LUMIGLOW-006",
+              "is_legible": true,
+              "confidence": 0.97
+            }
+          ],
+          "image_file": "retail_carton.png"
+        }
+      ]
+    },
+    {
+      "file_id": "c006_lbl",
+      "material_type": "ATTACHED_LABEL",
+      "file_name": "container_label.png",
+      "file_url": "/samples/case_006/container_label.png",
+      "mime_type": "image/png",
+      "page_count": 1,
+      "page": 1,
+      "bbox": [
+        0.30625,
+        0.466,
+        0.69375,
+        0.623
+      ],
+      "clarity_score": 0.97,
+      "is_legible": true,
+      "quality_issue": null,
+      "pages": [
+        {
+          "page": 1,
+          "bbox": [
+            0.30625,
+            0.466,
+            0.69375,
+            0.623
+          ],
+          "clarity_score": 0.97,
+          "is_legible": true,
+          "quality_issue": null,
+          "blocks": [
+            {
+              "block_id": "Block #1",
+              "page": 1,
+              "bbox": [
+                0.35875,
+                0.272,
+                0.64,
+                0.302
+              ],
+              "quote": "LUMIGLOW",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #2",
+              "page": 1,
+              "bbox": [
+                0.355,
+                0.338,
+                0.645,
+                0.356
+              ],
+              "quote": "CONTAINER LABEL",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #3",
+              "page": 1,
+              "bbox": [
+                0.3575,
+                0.466,
+                0.64125,
+                0.488
+              ],
+              "quote": "LOT LG-2610-06",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #4",
+              "page": 1,
+              "bbox": [
+                0.30625,
+                0.532,
+                0.69375,
+                0.554
+              ],
+              "quote": "NET 50 mL / 1.69 fl. oz.",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #5",
+              "page": 1,
+              "bbox": [
+                0.325,
+                0.595,
+                0.675,
+                0.623
+              ],
+              "quote": "For external use only",
+              "is_legible": true,
+              "confidence": 0.97
+            }
+          ],
+          "image_file": "container_label.png"
+        }
+      ]
+    },
+    {
+      "file_id": "c006_cert",
+      "material_type": "CERTIFICATE",
+      "file_name": "test_report.png",
+      "file_url": "/samples/case_006/test_report.png",
+      "mime_type": "image/png",
+      "page_count": 1,
+      "page": 1,
+      "bbox": [
+        0.13375,
+        0.405,
+        0.63,
+        0.688
+      ],
+      "clarity_score": 0.97,
+      "is_legible": true,
+      "quality_issue": null,
+      "pages": [
+        {
+          "page": 1,
+          "bbox": [
+            0.13375,
+            0.405,
+            0.63,
+            0.688
+          ],
+          "clarity_score": 0.97,
+          "is_legible": true,
+          "quality_issue": null,
+          "blocks": [
+            {
+              "block_id": "Block #1",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.101,
+                0.61375,
+                0.124
+              ],
+              "quote": "LUMIGLOW  /  QUALITY LAB",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #2",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.151,
+                0.43375,
+                0.163
+              ],
+              "quote": "SYNTHETIC DEMO DOCUMENT",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #3",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.213,
+                0.7425,
+                0.247
+              ],
+              "quote": "Cosmetic Batch Test Report",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #4",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.275,
+                0.6275,
+                0.293
+              ],
+              "quote": "Specimen reference: SKU-US-LUMIGLOW-006",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #5",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.405,
+                0.26625,
+                0.424
+              ],
+              "quote": "Report No.",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #6",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.406,
+                0.6075,
+                0.424
+              ],
+              "quote": "LG-QA-2026-006",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #7",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.473,
+                0.3125,
+                0.488
+              ],
+              "quote": "Production lot",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #8",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.472,
+                0.54,
+                0.489
+              ],
+              "quote": "LG-2610-06",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #9",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.537,
+                0.285,
+                0.556
+              ],
+              "quote": "Appearance",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #10",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.535,
+                0.63,
+                0.558
+              ],
+              "quote": "Meets specification",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #11",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.605,
+                0.27125,
+                0.62
+              ],
+              "quote": "Fill volume",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #12",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.604,
+                0.465,
+                0.621
+              ],
+              "quote": "50 mL",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #13",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.67,
+                0.3575,
+                0.688
+              ],
+              "quote": "Microbial screening",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #14",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.67,
+                0.46,
+                0.687
+              ],
+              "quote": "PASS",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #15",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.853,
+                0.32625,
+                0.865
+              ],
+              "quote": "DEMO LAB RECORD",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #16",
+              "page": 1,
+              "bbox": [
+                0.71125,
+                0.853,
+                0.8125,
+                0.865
+              ],
+              "quote": "PAGE 1 / 1",
+              "is_legible": true,
+              "confidence": 0.97
+            }
+          ],
+          "image_file": "test_report.png"
+        }
+      ]
+    }
+  ]
+}

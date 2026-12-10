@@ -1,5 +1,5 @@
 {
-  "total": 3,
+  "total": 16,
   "cases": [
     {
       "case_id": "CASE-001",
@@ -137,6 +137,623 @@
             "file_name": "cpsc_cpc_certificate.pdf",
             "file_url": "/samples/case_003/cpsc_cpc_certificate.pdf",
             "mime_type": "application/pdf",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-004",
+      "expected_verdict_v1": "PASS",
+      "expected_verdict_v2": "PASS",
+      "request": {
+        "case_id": "CASE-004",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-AURAWEAR-004",
+          "title": "Ribbed Lounge Tee",
+          "category": "APPAREL",
+          "target_market": "US",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "composition": "70% Cotton / 30% Polyester",
+            "country_of_origin": "Made in China",
+            "care_instructions": "Machine wash cold"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c004_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "hangtag.png",
+            "file_url": "/samples/case_004/hangtag.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c004_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "sewn_label.png",
+            "file_url": "/samples/case_004/sewn_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c004_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_004/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-005",
+      "expected_verdict_v1": "PASS",
+      "expected_verdict_v2": "PASS",
+      "request": {
+        "case_id": "CASE-005",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-EU-VOLTPRO-005",
+          "title": "Ceramic Travel Styler",
+          "category": "SMALL_APPLIANCE",
+          "target_market": "EU",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "rated_voltage": "220-240V ~ 50/60Hz",
+            "ce_cert_no": "CE-LVD-2026-8105",
+            "plug_type": "EU Type C"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c005_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "box_back_panel.png",
+            "file_url": "/samples/case_005/box_back_panel.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c005_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "body_rating_plate.png",
+            "file_url": "/samples/case_005/body_rating_plate.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c005_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_005/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-006",
+      "expected_verdict_v1": "PASS",
+      "expected_verdict_v2": "PASS",
+      "request": {
+        "case_id": "CASE-006",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-LUMIGLOW-006",
+          "title": "Cloud Hydration Gel",
+          "category": "COSMETICS",
+          "target_market": "US",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "ingredients": "Aqua, Glycerin, Hydroxyethylcellulose",
+            "net_content": "50 mL / 1.69 fl. oz.",
+            "marketing_claim": "Lightweight daily hydration"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c006_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "retail_carton.png",
+            "file_url": "/samples/case_006/retail_carton.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c006_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "container_label.png",
+            "file_url": "/samples/case_006/container_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c006_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_006/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-007",
+      "expected_verdict_v1": "PASS",
+      "expected_verdict_v2": "PASS",
+      "request": {
+        "case_id": "CASE-007",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-KIDZJOY-007",
+          "title": "Moon Print Sleep Set",
+          "category": "KIDS_TOYS_APPAREL",
+          "target_market": "US",
+          "target_audience": "CHILDREN_UNDER_12",
+          "declared_attributes": {
+            "composition": "95% Cotton / 5% Elastane",
+            "country_of_origin": "Made in China",
+            "care_instructions": "Machine wash cold",
+            "cpc_cert_no": "CPC-US-2026-5507",
+            "tracking_label_batch": "BATCH-202610-KJ07"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c007_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "polybag_warning.png",
+            "file_url": "/samples/case_007/polybag_warning.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c007_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "sewn_label.png",
+            "file_url": "/samples/case_007/sewn_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c007_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_007/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-008",
+      "expected_verdict_v1": "PASS",
+      "expected_verdict_v2": "PASS",
+      "request": {
+        "case_id": "CASE-008",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-AURAWEAR-008",
+          "title": "Cotton Canvas Overshirt",
+          "category": "APPAREL",
+          "target_market": "US",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "composition": "100% Cotton",
+            "country_of_origin": "Made in China",
+            "care_instructions": "Machine wash cold"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c008_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "hangtag.png",
+            "file_url": "/samples/case_008/hangtag.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c008_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "sewn_label.png",
+            "file_url": "/samples/case_008/sewn_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c008_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_008/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-009",
+      "expected_verdict_v1": "PASS",
+      "expected_verdict_v2": "REJECT",
+      "request": {
+        "case_id": "CASE-009",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-AURAWEAR-009",
+          "title": "Pure Silk Sleep Mask",
+          "category": "APPAREL",
+          "target_market": "US",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "composition": "100% Silk",
+            "country_of_origin": "Made in China",
+            "care_instructions": "Machine wash cold"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c009_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "hangtag.png",
+            "file_url": "/samples/case_009/hangtag.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c009_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "sewn_label.png",
+            "file_url": "/samples/case_009/sewn_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c009_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_009/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-010",
+      "expected_verdict_v1": "PASS",
+      "expected_verdict_v2": "REJECT",
+      "request": {
+        "case_id": "CASE-010",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-AURAWEAR-010",
+          "title": "Pure Cotton Jersey Scarf",
+          "category": "APPAREL",
+          "target_market": "US",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "composition": "100% Cotton",
+            "country_of_origin": "Made in China",
+            "care_instructions": "Machine wash cold"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c010_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "hangtag.png",
+            "file_url": "/samples/case_010/hangtag.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c010_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "sewn_label.png",
+            "file_url": "/samples/case_010/sewn_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c010_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_010/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-011",
+      "expected_verdict_v1": "REJECT",
+      "expected_verdict_v2": "REJECT",
+      "request": {
+        "case_id": "CASE-011",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-EU-VOLTPRO-011",
+          "title": "Pocket Garment Steamer",
+          "category": "SMALL_APPLIANCE",
+          "target_market": "EU",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "rated_voltage": "220-240V ~ 50/60Hz",
+            "ce_cert_no": "CE-LVD-2026-8111",
+            "plug_type": "EU Type C"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c011_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "box_back_panel.png",
+            "file_url": "/samples/case_011/box_back_panel.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c011_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "body_rating_plate.png",
+            "file_url": "/samples/case_011/body_rating_plate.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c011_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_011/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-012",
+      "expected_verdict_v1": "REJECT",
+      "expected_verdict_v2": "REJECT",
+      "request": {
+        "case_id": "CASE-012",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-LUMIGLOW-012",
+          "title": "Evening Barrier Balm",
+          "category": "COSMETICS",
+          "target_market": "US",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "ingredients": "Petrolatum, Mineral Oil, Tocopherol",
+            "net_content": "50 mL / 1.69 fl. oz.",
+            "marketing_claim": "Cures eczema"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c012_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "retail_carton.png",
+            "file_url": "/samples/case_012/retail_carton.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c012_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "container_label.png",
+            "file_url": "/samples/case_012/container_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c012_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_012/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-013",
+      "expected_verdict_v1": "REJECT",
+      "expected_verdict_v2": "REJECT",
+      "request": {
+        "case_id": "CASE-013",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-KIDZJOY-013",
+          "title": "Fox Print Sleep Set",
+          "category": "KIDS_TOYS_APPAREL",
+          "target_market": "US",
+          "target_audience": "CHILDREN_UNDER_12",
+          "declared_attributes": {
+            "composition": "100% Cotton",
+            "country_of_origin": "Made in China",
+            "care_instructions": "Machine wash cold",
+            "cpc_cert_no": "CPC-US-2026-5513",
+            "tracking_label_batch": "BATCH-202610-KJ13"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c013_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "polybag_warning.png",
+            "file_url": "/samples/case_013/polybag_warning.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c013_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "sewn_label.png",
+            "file_url": "/samples/case_013/sewn_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c013_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_013/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-014",
+      "expected_verdict_v1": "REJECT",
+      "expected_verdict_v2": "REJECT",
+      "request": {
+        "case_id": "CASE-014",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-AURAWEAR-014",
+          "title": "Weekend Crew Sweatshirt",
+          "category": "APPAREL",
+          "target_market": "US",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "composition": "80% Cotton / 20% Polyester",
+            "country_of_origin": "Made in China",
+            "care_instructions": "Machine wash cold"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c014_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "hangtag.png",
+            "file_url": "/samples/case_014/hangtag.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c014_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "sewn_label.png",
+            "file_url": "/samples/case_014/sewn_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c014_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_014/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-015",
+      "expected_verdict_v1": "UNCERTAIN",
+      "expected_verdict_v2": "UNCERTAIN",
+      "request": {
+        "case_id": "CASE-015",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-AURAWEAR-015",
+          "title": "Cotton Knit Tank",
+          "category": "APPAREL",
+          "target_market": "US",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "composition": "100% Cotton",
+            "country_of_origin": "Made in China",
+            "care_instructions": "Machine wash cold"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c015_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "hangtag.png",
+            "file_url": "/samples/case_015/hangtag.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c015_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "sewn_label.png",
+            "file_url": "/samples/case_015/sewn_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c015_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_015/test_report.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-016",
+      "expected_verdict_v1": "UNCERTAIN",
+      "expected_verdict_v2": "UNCERTAIN",
+      "request": {
+        "case_id": "CASE-016",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-KIDZJOY-016",
+          "title": "River Stripe Sleep Set",
+          "category": "KIDS_TOYS_APPAREL",
+          "target_market": "US",
+          "target_audience": "CHILDREN_UNDER_12",
+          "declared_attributes": {
+            "composition": "100% Cotton",
+            "country_of_origin": "Made in China",
+            "care_instructions": "Machine wash cold",
+            "cpc_cert_no": "CPC-US-2026-5516",
+            "tracking_label_batch": "BATCH-202610-KJ16"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c016_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "polybag_warning.png",
+            "file_url": "/samples/case_016/polybag_warning.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c016_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "sewn_label.png",
+            "file_url": "/samples/case_016/sewn_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c016_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "test_report.png",
+            "file_url": "/samples/case_016/test_report.png",
+            "mime_type": "image/png",
             "page_count": 1
           }
         ]

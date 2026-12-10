@@ -1,0 +1,540 @@
+{
+  "case_id": "CASE-013",
+  "brand": "KIDZJOY",
+  "materials": [
+    {
+      "file_id": "c013_pkg",
+      "material_type": "PACKAGE_IMG",
+      "file_name": "polybag_warning.png",
+      "file_url": "/samples/case_013/polybag_warning.png",
+      "mime_type": "image/png",
+      "page_count": 1,
+      "page": 1,
+      "bbox": [
+        0.18375,
+        0.446,
+        0.79875,
+        0.664
+      ],
+      "clarity_score": 0.97,
+      "is_legible": true,
+      "quality_issue": null,
+      "pages": [
+        {
+          "page": 1,
+          "bbox": [
+            0.18375,
+            0.446,
+            0.79875,
+            0.664
+          ],
+          "clarity_score": 0.97,
+          "is_legible": true,
+          "quality_issue": null,
+          "blocks": [
+            {
+              "block_id": "Block #1",
+              "page": 1,
+              "bbox": [
+                0.1625,
+                0.25,
+                0.42375,
+                0.287
+              ],
+              "quote": "KIDZJOY",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #2",
+              "page": 1,
+              "bbox": [
+                0.165,
+                0.334,
+                0.5975,
+                0.356
+              ],
+              "quote": "FOX PRINT SLEEP SET",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #3",
+              "page": 1,
+              "bbox": [
+                0.18375,
+                0.446,
+                0.44375,
+                0.469
+              ],
+              "quote": "100% COTTON",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #4",
+              "page": 1,
+              "bbox": [
+                0.18375,
+                0.513,
+                0.57,
+                0.535
+              ],
+              "quote": "WEAR SNUG-FITTING",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #5",
+              "page": 1,
+              "bbox": [
+                0.18375,
+                0.579,
+                0.615,
+                0.601
+              ],
+              "quote": "NOT FLAME RESISTANT",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #6",
+              "page": 1,
+              "bbox": [
+                0.18375,
+                0.648,
+                0.79875,
+                0.664
+              ],
+              "quote": "WARNING: KEEP BAG AWAY FROM CHILDREN",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #7",
+              "page": 1,
+              "bbox": [
+                0.1875,
+                0.802,
+                0.39625,
+                0.814
+              ],
+              "quote": "SKU-US-KIDZJOY-013",
+              "is_legible": true,
+              "confidence": 0.97
+            }
+          ],
+          "image_file": "polybag_warning.png"
+        }
+      ]
+    },
+    {
+      "file_id": "c013_lbl",
+      "material_type": "ATTACHED_LABEL",
+      "file_name": "sewn_label.png",
+      "file_url": "/samples/case_013/sewn_label.png",
+      "mime_type": "image/png",
+      "page_count": 1,
+      "page": 1,
+      "bbox": [
+        0.2225,
+        0.416,
+        0.77625,
+        0.636
+      ],
+      "clarity_score": 0.97,
+      "is_legible": true,
+      "quality_issue": null,
+      "pages": [
+        {
+          "page": 1,
+          "bbox": [
+            0.2225,
+            0.416,
+            0.77625,
+            0.636
+          ],
+          "clarity_score": 0.97,
+          "is_legible": true,
+          "quality_issue": null,
+          "blocks": [
+            {
+              "block_id": "Block #1",
+              "page": 1,
+              "bbox": [
+                0.39,
+                0.196,
+                0.61,
+                0.226
+              ],
+              "quote": "KIDZJOY",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #2",
+              "page": 1,
+              "bbox": [
+                0.2625,
+                0.248,
+                0.73625,
+                0.266
+              ],
+              "quote": "PERMANENT TRACKING LABEL",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #3",
+              "page": 1,
+              "bbox": [
+                0.2225,
+                0.416,
+                0.77625,
+                0.438
+              ],
+              "quote": "BATCH: BATCH-202610-KJ13X",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #4",
+              "page": 1,
+              "bbox": [
+                0.37,
+                0.482,
+                0.62875,
+                0.504
+              ],
+              "quote": "100% COTTON",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #5",
+              "page": 1,
+              "bbox": [
+                0.29625,
+                0.548,
+                0.70375,
+                0.57
+              ],
+              "quote": "MACHINE WASH COLD",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #6",
+              "page": 1,
+              "bbox": [
+                0.35875,
+                0.614,
+                0.64,
+                0.636
+              ],
+              "quote": "MADE IN CHINA",
+              "is_legible": true,
+              "confidence": 0.97
+            }
+          ],
+          "image_file": "sewn_label.png"
+        }
+      ]
+    },
+    {
+      "file_id": "c013_cert",
+      "material_type": "CERTIFICATE",
+      "file_name": "test_report.png",
+      "file_url": "/samples/case_013/test_report.png",
+      "mime_type": "image/png",
+      "page_count": 1,
+      "page": 1,
+      "bbox": [
+        0.13375,
+        0.34,
+        0.70375,
+        0.754
+      ],
+      "clarity_score": 0.97,
+      "is_legible": true,
+      "quality_issue": null,
+      "pages": [
+        {
+          "page": 1,
+          "bbox": [
+            0.13375,
+            0.34,
+            0.70375,
+            0.754
+          ],
+          "clarity_score": 0.97,
+          "is_legible": true,
+          "quality_issue": null,
+          "blocks": [
+            {
+              "block_id": "Block #1",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.101,
+                0.56875,
+                0.124
+              ],
+              "quote": "KIDZJOY  /  QUALITY LAB",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #2",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.151,
+                0.43375,
+                0.163
+              ],
+              "quote": "SYNTHETIC DEMO DOCUMENT",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #3",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.217,
+                0.77125,
+                0.244
+              ],
+              "quote": "Children's Product Certificate",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #4",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.275,
+                0.59875,
+                0.293
+              ],
+              "quote": "Specimen reference: SKU-US-KIDZJOY-013",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #5",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.341,
+                0.23625,
+                0.356
+              ],
+              "quote": "CPC No.",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #6",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.34,
+                0.645,
+                0.357
+              ],
+              "quote": "CPC-US-2026-5513",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #7",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.407,
+                0.17375,
+                0.422
+              ],
+              "quote": "Lot",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #8",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.406,
+                0.665,
+                0.423
+              ],
+              "quote": "BATCH-202610-KJ13",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #9",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.473,
+                0.2475,
+                0.488
+              ],
+              "quote": "Standard",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #10",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.472,
+                0.70375,
+                0.49
+              ],
+              "quote": "CPSC 16 CFR Part 1615",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #11",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.539,
+                0.21375,
+                0.554
+              ],
+              "quote": "Result",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #12",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.538,
+                0.46,
+                0.555
+              ],
+              "quote": "PASS",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #13",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.605,
+                0.21625,
+                0.62
+              ],
+              "quote": "Issued",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #14",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.604,
+                0.535,
+                0.621
+              ],
+              "quote": "2026-10-15",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #15",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.669,
+                0.21375,
+                0.688
+              ],
+              "quote": "Expiry",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #16",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.67,
+                0.535,
+                0.687
+              ],
+              "quote": "2027-10-15",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #17",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.737,
+                0.335,
+                0.752
+              ],
+              "quote": "Measured blend",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #18",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.736,
+                0.54875,
+                0.754
+              ],
+              "quote": "100% Cotton",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #19",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.853,
+                0.32625,
+                0.865
+              ],
+              "quote": "DEMO LAB RECORD",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #20",
+              "page": 1,
+              "bbox": [
+                0.71125,
+                0.853,
+                0.8125,
+                0.865
+              ],
+              "quote": "PAGE 1 / 1",
+              "is_legible": true,
+              "confidence": 0.97
+            }
+          ],
+          "image_file": "test_report.png"
+        }
+      ]
+    }
+  ]
+}

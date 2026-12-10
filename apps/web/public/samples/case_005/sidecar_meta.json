@@ -1,0 +1,462 @@
+{
+  "case_id": "CASE-005",
+  "brand": "VOLTPRO",
+  "materials": [
+    {
+      "file_id": "c005_pkg",
+      "material_type": "PACKAGE_IMG",
+      "file_name": "box_back_panel.png",
+      "file_url": "/samples/case_005/box_back_panel.png",
+      "mime_type": "image/png",
+      "page_count": 1,
+      "page": 1,
+      "bbox": [
+        0.195,
+        0.458,
+        0.53375,
+        0.612
+      ],
+      "clarity_score": 0.97,
+      "is_legible": true,
+      "quality_issue": null,
+      "pages": [
+        {
+          "page": 1,
+          "bbox": [
+            0.195,
+            0.458,
+            0.53375,
+            0.612
+          ],
+          "clarity_score": 0.97,
+          "is_legible": true,
+          "quality_issue": null,
+          "blocks": [
+            {
+              "block_id": "Block #1",
+              "page": 1,
+              "bbox": [
+                0.1625,
+                0.25,
+                0.4575,
+                0.287
+              ],
+              "quote": "VOLTPRO",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #2",
+              "page": 1,
+              "bbox": [
+                0.165,
+                0.334,
+                0.67625,
+                0.356
+              ],
+              "quote": "CERAMIC TRAVEL STYLER",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #3",
+              "page": 1,
+              "bbox": [
+                0.195,
+                0.458,
+                0.53375,
+                0.48
+              ],
+              "quote": "220-240V~ 50/60Hz",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #4",
+              "page": 1,
+              "bbox": [
+                0.195,
+                0.524,
+                0.50125,
+                0.546
+              ],
+              "quote": "EU TYPE C PLUG",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #5",
+              "page": 1,
+              "bbox": [
+                0.195,
+                0.59,
+                0.46125,
+                0.612
+              ],
+              "quote": "MODEL VP-005",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #6",
+              "page": 1,
+              "bbox": [
+                0.1875,
+                0.802,
+                0.4075,
+                0.814
+              ],
+              "quote": "SKU-EU-VOLTPRO-005",
+              "is_legible": true,
+              "confidence": 0.97
+            }
+          ],
+          "image_file": "box_back_panel.png"
+        }
+      ]
+    },
+    {
+      "file_id": "c005_lbl",
+      "material_type": "ATTACHED_LABEL",
+      "file_name": "body_rating_plate.png",
+      "file_url": "/samples/case_005/body_rating_plate.png",
+      "mime_type": "image/png",
+      "page_count": 1,
+      "page": 1,
+      "bbox": [
+        0.30125,
+        0.455,
+        0.73875,
+        0.482
+      ],
+      "clarity_score": 0.97,
+      "is_legible": true,
+      "quality_issue": null,
+      "pages": [
+        {
+          "page": 1,
+          "bbox": [
+            0.30125,
+            0.455,
+            0.73875,
+            0.482
+          ],
+          "clarity_score": 0.97,
+          "is_legible": true,
+          "quality_issue": null,
+          "blocks": [
+            {
+              "block_id": "Block #1",
+              "page": 1,
+              "bbox": [
+                0.25125,
+                0.285,
+                0.4675,
+                0.311
+              ],
+              "quote": "VOLTPRO",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #2",
+              "page": 1,
+              "bbox": [
+                0.2525,
+                0.329,
+                0.43,
+                0.344
+              ],
+              "quote": "MODEL VP-005",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #3",
+              "page": 1,
+              "bbox": [
+                0.30125,
+                0.455,
+                0.73875,
+                0.482
+              ],
+              "quote": "220-240V~ 50/60Hz, 40W",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #4",
+              "page": 1,
+              "bbox": [
+                0.3275,
+                0.586,
+                0.41625,
+                0.626
+              ],
+              "quote": "CE",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #5",
+              "page": 1,
+              "bbox": [
+                0.2525,
+                0.676,
+                0.42125,
+                0.689
+              ],
+              "quote": "MADE IN CHINA",
+              "is_legible": true,
+              "confidence": 0.97
+            }
+          ],
+          "image_file": "body_rating_plate.png"
+        }
+      ]
+    },
+    {
+      "file_id": "c005_cert",
+      "material_type": "CERTIFICATE",
+      "file_name": "test_report.png",
+      "file_url": "/samples/case_005/test_report.png",
+      "mime_type": "image/png",
+      "page_count": 1,
+      "page": 1,
+      "bbox": [
+        0.13375,
+        0.406,
+        0.64375,
+        0.687
+      ],
+      "clarity_score": 0.97,
+      "is_legible": true,
+      "quality_issue": null,
+      "pages": [
+        {
+          "page": 1,
+          "bbox": [
+            0.13375,
+            0.406,
+            0.64375,
+            0.687
+          ],
+          "clarity_score": 0.97,
+          "is_legible": true,
+          "quality_issue": null,
+          "blocks": [
+            {
+              "block_id": "Block #1",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.101,
+                0.59,
+                0.124
+              ],
+              "quote": "VOLTPRO  /  QUALITY LAB",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #2",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.151,
+                0.43375,
+                0.163
+              ],
+              "quote": "SYNTHETIC DEMO DOCUMENT",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #3",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.213,
+                0.73875,
+                0.247
+              ],
+              "quote": "Low Voltage Test Certificate",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #4",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.275,
+                0.6125,
+                0.293
+              ],
+              "quote": "Specimen reference: SKU-EU-VOLTPRO-005",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #5",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.407,
+                0.31125,
+                0.422
+              ],
+              "quote": "Certificate No.",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #6",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.406,
+                0.64,
+                0.423
+              ],
+              "quote": "CE-LVD-2026-8105",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #7",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.473,
+                0.20875,
+                0.488
+              ],
+              "quote": "Model",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #8",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.472,
+                0.48125,
+                0.489
+              ],
+              "quote": "VP-005",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #9",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.537,
+                0.21375,
+                0.556
+              ],
+              "quote": "Rating",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #10",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.538,
+                0.64375,
+                0.555
+              ],
+              "quote": "220-240V~ 50/60Hz",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #11",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.603,
+                0.3525,
+                0.622
+              ],
+              "quote": "Plug configuration",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #12",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.602,
+                0.525,
+                0.624
+              ],
+              "quote": "EU Type C",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #13",
+              "page": 1,
+              "bbox": [
+                0.13375,
+                0.671,
+                0.30625,
+                0.686
+              ],
+              "quote": "Electrical test",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #14",
+              "page": 1,
+              "bbox": [
+                0.38625,
+                0.67,
+                0.46,
+                0.687
+              ],
+              "quote": "PASS",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #15",
+              "page": 1,
+              "bbox": [
+                0.12,
+                0.853,
+                0.32625,
+                0.865
+              ],
+              "quote": "DEMO LAB RECORD",
+              "is_legible": true,
+              "confidence": 0.97
+            },
+            {
+              "block_id": "Block #16",
+              "page": 1,
+              "bbox": [
+                0.71125,
+                0.853,
+                0.8125,
+                0.865
+              ],
+              "quote": "PAGE 1 / 1",
+              "is_legible": true,
+              "confidence": 0.97
+            }
+          ],
+          "image_file": "test_report.png"
+        }
+      ]
+    }
+  ]
+}
