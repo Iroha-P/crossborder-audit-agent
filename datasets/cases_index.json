@@ -1,0 +1,146 @@
+{
+  "total": 3,
+  "cases": [
+    {
+      "case_id": "CASE-001",
+      "expected_verdict_v1": "PASS",
+      "expected_verdict_v2": "REJECT",
+      "request": {
+        "case_id": "CASE-001",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-APP-101",
+          "title": "Women's Pure Cotton Knit Cardigan",
+          "category": "APPAREL",
+          "target_market": "US",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "composition": "100% Cotton",
+            "country_of_origin": "Made in China",
+            "care_instructions": "Machine wash cold"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c001_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "cardigan_hangtag.png",
+            "file_url": "/samples/case_001/cardigan_hangtag.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c001_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "sewn_care_label.png",
+            "file_url": "/samples/case_001/sewn_care_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c001_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "fiber_test_report.pdf",
+            "file_url": "/samples/case_001/fiber_test_report.pdf",
+            "mime_type": "application/pdf",
+            "page_count": 2
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-002",
+      "expected_verdict_v1": "UNCERTAIN",
+      "expected_verdict_v2": "UNCERTAIN",
+      "request": {
+        "case_id": "CASE-002",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-EU-ELEC-204",
+          "title": "Portable Mini Ceramic Hair Straightener",
+          "category": "SMALL_APPLIANCE",
+          "target_market": "EU",
+          "target_audience": "ADULT",
+          "declared_attributes": {
+            "rated_voltage": "220-240V ~ 50/60Hz",
+            "ce_cert_no": "CE-LVD-2026-8831",
+            "plug_type": "EU Type C"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c002_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "box_back_panel.png",
+            "file_url": "/samples/case_002/box_back_panel.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c002_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "body_rating_plate_blurry.png",
+            "file_url": "/samples/case_002/body_rating_plate_blurry.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c002_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "eu_lvd_certificate.pdf",
+            "file_url": "/samples/case_002/eu_lvd_certificate.pdf",
+            "mime_type": "application/pdf",
+            "page_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "CASE-003",
+      "expected_verdict_v1": "PASS",
+      "expected_verdict_v2": "PASS",
+      "request": {
+        "case_id": "CASE-003",
+        "rule_version": "v2.0",
+        "declaration": {
+          "sku_id": "SKU-US-KIDS-309",
+          "title": "Toddler Boys Dinosaur Graphic Cotton Pajama Set",
+          "category": "KIDS_TOYS_APPAREL",
+          "target_market": "US",
+          "target_audience": "CHILDREN_UNDER_12",
+          "declared_attributes": {
+            "composition": "100% Cotton (Snug-Fitting)",
+            "cpc_cert_no": "CPC-US-2026-5510",
+            "tracking_label_batch": "BATCH-202610-FD09"
+          }
+        },
+        "materials": [
+          {
+            "file_id": "c003_pkg",
+            "material_type": "PACKAGE_IMG",
+            "file_name": "pajama_polybag_warning.png",
+            "file_url": "/samples/case_003/pajama_polybag_warning.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c003_lbl",
+            "material_type": "ATTACHED_LABEL",
+            "file_name": "neck_tracking_label.png",
+            "file_url": "/samples/case_003/neck_tracking_label.png",
+            "mime_type": "image/png",
+            "page_count": 1
+          },
+          {
+            "file_id": "c003_cert",
+            "material_type": "CERTIFICATE",
+            "file_name": "cpsc_cpc_certificate.pdf",
+            "file_url": "/samples/case_003/cpsc_cpc_certificate.pdf",
+            "mime_type": "application/pdf",
+            "page_count": 1
+          }
+        ]
+      }
+    }
+  ]
+}

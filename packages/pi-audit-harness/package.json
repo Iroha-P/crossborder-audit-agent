@@ -1,0 +1,20 @@
+{
+  "name": "@crossborder/pi-audit-harness",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Domain-specialized multimodal compliance audit Agent Harness built on pi architecture (Agent Loop + Case Sandbox + Kernel Hooks)",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node --import tsx src/server.ts",
+    "test": "node --import tsx --test test/hooks.test.ts"
+  },
+  "dependencies": {
+    "openai": "^4.56.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.2"
+  }
+}

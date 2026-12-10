@@ -1,0 +1,16 @@
+{$DOMAIN:localhost} {
+    encode gzip
+
+    # Route Huawei Cloud AgentArts Plugin / MCP / BFF / Static Samples to FastAPI
+    @backend {
+        path /api/* /mcp* /openapi.json /docs* /health /samples/*
+    }
+    handle @backend {
+        reverse_proxy pi-harness:8000
+    }
+
+    # Route everything else to Next.js Audit Workbench
+    handle {
+        reverse_proxy web:3000
+    }
+}

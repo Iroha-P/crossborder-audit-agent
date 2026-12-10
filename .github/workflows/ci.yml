@@ -1,0 +1,67 @@
+name: Contract & pi-Harness CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-contracts:
+    name: Validate Frozen Vendor-Neutral Contracts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify contracts JSON syntax & mock conformance
+        run: |
+          pip install jsonschema
+          python - <<'PY'
+          import json, pathlib
+          from jsonschema import Draft202012Validator
+
+          root = pathlib.Path("contracts")
+          audit_schema = json.loads((root / "audit_schema.json").read_text())
+          eval_schema = json.loads((root / "eval_schema.json").read_text())
+          mocks = json.loads((root / "mocks/audit_samples.json").read_text())
+
+          Draft202012Validator.check_schema(audit_schema)
+          Draft202012Validator.check_schema(eval_schema)
+          req_v = Draft202012Validator({"$ref": "#/$defs/AuditRequest", "$defs": audit_schema["$defs"]})
+          res_v = Draft202012Validator({"$ref": "#/$defs/AuditResponse", "$defs": audit_schema["$defs"]})
+          eval_v = Draft202012Validator({"$ref": "#/$defs/EvalRunResponse", "$defs": eval_schema["$defs"]})
+
+          for item in mocks["audit_cases"]:
+              req_v.validate(item["request"])
+              res_v.validate(item["response"])
+          eval_v.validate(mocks["regression_eval_sample"])
+          print("Vendor-neutral pi Harness contracts passed 100% validation!")
+          PY
+
+  pi-harness-tests:
+    name: pi-Audit-Harness Kernel Hook Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - working-directory: packages/pi-audit-harness
+        run: |
+          npm install
+          npm test
+
+  frontend-build:
+    name: Next.js Workbench Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - working-directory: apps/web
+        run: |
+          npm install
+          npm run build

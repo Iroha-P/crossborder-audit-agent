@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crossborder-audit-harness.local/contracts/audit_schema.json",
+  "title": "CrossBorderAuditHarnessContract",
+  "description": "Vendor-neutral input/output contract for CrossBorder-Audit-Harness (pi Agent Loop + Case Sandbox + Extension Hooks).",
+  "$defs": {
+    "Verdict": {
+      "type": "string",
+      "enum": ["PASS", "REJECT", "UNCERTAIN"]
+    },
+    "MaterialType": {
+      "type": "string",
+      "enum": ["PACKAGE_IMG", "ATTACHED_LABEL", "CERTIFICATE"]
+    },
+    "ProductDeclaration": {
+      "type": "object",
+      "required": ["sku_id", "title", "category", "target_market", "target_audience", "declared_attributes"],
+      "properties": {
+        "sku_id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["APPAREL", "KIDS_TOYS_APPAREL", "SMALL_APPLIANCE", "COSMETICS"] },
+        "target_market": { "type": "string", "enum": ["US", "EU", "GLOBAL"] },
+        "target_audience": { "type": "string", "enum": ["ADULT", "CHILDREN_UNDER_12", "INFANT_UNDER_3"] },
+        "declared_attributes": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "AuditMaterial": {
+      "type": "object",
+      "required": ["file_id", "material_type", "file_name", "file_url", "mime_type"],
+      "properties": {
+        "file_id": { "type": "string" },
+        "material_type": { "$ref": "#/$defs/MaterialType" },
+        "file_name": { "type": "string" },
+        "file_url": { "type": "string" },
+        "mime_type": { "type": "string" },
+        "page_count": { "type": "integer", "minimum": 1, "default": 1 }
+      }
+    },
+    "EvidenceAnchor": {
+      "type": "object",
+      "required": ["file_id", "material_type", "page", "bbox", "quote", "confidence"],
+      "properties": {
+        "file_id": { "type": "string" },
+        "material_type": { "$ref": "#/$defs/MaterialType" },
+        "page": { "type": "integer", "minimum": 1 },
+        "bbox": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "quote": { "type": "string" },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "RuleResult": {
+      "type": "object",
+      "required": ["rule_id", "rule_version", "rule_title", "severity", "verdict", "reasoning", "evidence_anchors"],
+      "properties": {
+        "rule_id": { "type": "string" },
+        "rule_version": { "type": "string" },
+        "rule_title": { "type": "string" },
+        "severity": { "type": "string", "enum": ["BLOCKER", "MAJOR", "ADVISORY"] },
+        "verdict": { "$ref": "#/$defs/Verdict" },
+        "reasoning": { "type": "string" },
+        "remediation_suggestion": { "type": "string" },
+        "evidence_anchors": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/EvidenceAnchor" }
+        }
+      }
+    },
+    "AgentTraceStep": {
+      "type": "object",
+      "required": ["step_order", "agent_name", "action_type", "summary", "latency_ms", "status"],
+      "properties": {
+        "step_order": { "type": "integer", "minimum": 1 },
+        "agent_name": {
+          "type": "string",
+          "description": "pi Harness component name, e.g. PiAgentLoop, CaseSandbox, StopGateHook, CompactionHook."
+        },
+        "action_type": {
+          "type": "string",
+          "enum": ["RULE_GREP", "OCR_SCAN", "VISUAL_CROP_ZOOM", "SANDBOX_CHECK", "COMPACTION_HOOK", "STOP_GATE_HOOK"]
+        },
+        "tool_or_kb_name": { "type": "string" },
+        "summary": { "type": "string" },
+        "latency_ms": { "type": "integer", "minimum": 0 },
+        "status": { "type": "string", "enum": ["SUCCESS", "WARNING", "VETO_RETRY"] }
+      }
+    },
+    "AuditRequest": {
+      "type": "object",
+      "required": ["case_id", "rule_version", "declaration", "materials"],
+      "properties": {
+        "case_id": { "type": "string" },
+        "rule_version": { "type": "string", "enum": ["v1.0", "v2.0"], "default": "v2.0" },
+        "declaration": { "$ref": "#/$defs/ProductDeclaration" },
+        "materials": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/AuditMaterial" }
+        }
+      }
+    },
+    "AuditResponse": {
+      "type": "object",
+      "required": [
+        "audit_run_id",
+        "case_id",
+        "rule_version",
+        "overall_verdict",
+        "summary",
+        "total_latency_ms",
+        "execution_source",
+        "agent_trace",
+        "rule_results"
+      ],
+      "properties": {
+        "audit_run_id": { "type": "string" },
+        "case_id": { "type": "string" },
+        "rule_version": { "type": "string" },
+        "overall_verdict": { "$ref": "#/$defs/Verdict" },
+        "summary": { "type": "string" },
+        "total_latency_ms": { "type": "integer" },
+        "execution_source": {
+          "type": "string",
+          "enum": ["PI_HARNESS_SANDBOX", "CLOUD_RUNTIME_ADAPTER", "CONTRACT_MOCK"]
+        },
+        "agent_trace": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AgentTraceStep" }
+        },
+        "rule_results": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/RuleResult" }
+        }
+      }
+    }
+  }
+}

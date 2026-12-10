@@ -1,0 +1,63 @@
+version: "3.9"
+
+services:
+  vision-worker:
+    build:
+      context: ../services/vision-worker
+    container_name: crossborder-vision-worker
+    restart: unless-stopped
+    volumes:
+      - ../datasets:/app/datasets:ro
+    expose:
+      - "8001"
+
+  pi-harness:
+    build:
+      context: ..
+      dockerfile: adapters/huawei-agentarts/Dockerfile.agentarts
+    container_name: crossborder-pi-harness
+    restart: unless-stopped
+    environment:
+      - PORT=8000
+      - VISION_WORKER_URL=http://vision-worker:8001
+    env_file:
+      - .env
+    depends_on:
+      - vision-worker
+    expose:
+      - "8000"
+
+  web:
+    build:
+      context: ../apps/web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_MODE: ${NEXT_PUBLIC_API_MODE:-live}
+        NEXT_PUBLIC_API_BASE_URL: https://${DOMAIN:-localhost}
+    container_name: crossborder-web
+    restart: unless-stopped
+    depends_on:
+      - pi-harness
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: crossborder-caddy
+    restart: unless-stopped
+    depends_on:
+      - pi-harness
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN=${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

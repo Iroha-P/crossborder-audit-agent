@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crossborder-audit-agent.local/contracts/eval_schema.json",
+  "title": "RegressionEvaluationContract",
+  "description": "Schema for evaluating rule iteration (e.g. v1.0 -> v2.0) on verdict accuracy, evidence hit rate, and zero-regression safety.",
+  "$defs": {
+    "VersionMetrics": {
+      "type": "object",
+      "required": [
+        "rule_version",
+        "total_cases",
+        "verdict_accuracy",
+        "evidence_hit_rate",
+        "uncertain_precision",
+        "avg_latency_ms"
+      ],
+      "properties": {
+        "rule_version": { "type": "string" },
+        "total_cases": { "type": "integer", "minimum": 1 },
+        "verdict_accuracy": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "evidence_hit_rate": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "uncertain_precision": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "avg_latency_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "CaseDiffItem": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "title",
+        "expected_verdict_v1",
+        "actual_verdict_v1",
+        "expected_verdict_v2",
+        "actual_verdict_v2",
+        "change_category",
+        "evidence_matched"
+      ],
+      "properties": {
+        "case_id": { "type": "string" },
+        "title": { "type": "string" },
+        "expected_verdict_v1": { "type": "string", "enum": ["PASS", "REJECT", "UNCERTAIN"] },
+        "actual_verdict_v1": { "type": "string", "enum": ["PASS", "REJECT", "UNCERTAIN"] },
+        "expected_verdict_v2": { "type": "string", "enum": ["PASS", "REJECT", "UNCERTAIN"] },
+        "actual_verdict_v2": { "type": "string", "enum": ["PASS", "REJECT", "UNCERTAIN"] },
+        "change_category": {
+          "type": "string",
+          "enum": ["UNCHANGED_CORRECT", "EXPECTED_POLICY_SHIFT", "IMPROVED_FIX", "REGRESSION_FAILURE"],
+          "description": "REGRESSION_FAILURE must be 0 for a rule/prompt release to pass gate."
+        },
+        "evidence_matched": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    },
+    "EvalRunRequest": {
+      "type": "object",
+      "required": ["baseline_version", "candidate_version"],
+      "properties": {
+        "baseline_version": { "type": "string", "default": "v1.0" },
+        "candidate_version": { "type": "string", "default": "v2.0" },
+        "case_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional subset of case IDs; omit or empty to run full dataset."
+        }
+      }
+    },
+    "EvalRunResponse": {
+      "type": "object",
+      "required": [
+        "eval_id",
+        "timestamp",
+        "release_gate_passed",
+        "regression_count",
+        "baseline_metrics",
+        "candidate_metrics",
+        "case_diffs"
+      ],
+      "properties": {
+        "eval_id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "release_gate_passed": { "type": "boolean" },
+        "regression_count": { "type": "integer", "minimum": 0 },
+        "baseline_metrics": { "$ref": "#/$defs/VersionMetrics" },
+        "candidate_metrics": { "$ref": "#/$defs/VersionMetrics" },
+        "case_diffs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CaseDiffItem" }
+        }
+      }
+    }
+  }
+}
