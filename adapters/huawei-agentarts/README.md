@@ -1,22 +1,17 @@
-# Huawei Cloud AgentArts Thin Competition Adapter (`adapters/huawei-agentarts/`)
+# Huawei Cloud AgentArts 薄适配
 
-> **Architectural Boundary**:
-> Our core project (`packages/pi-audit-harness/`, `rules/`, `contracts/`, `apps/web/`) is **100% vendor-neutral** and built around the open-source **`pi` + Case Sandbox + Kernel Hooks** paradigm for maximum engineering rigor and resume value.
->
-> This folder is the **only** place containing Huawei ICT Competition (Innovation Track - Problem 2) glue code so we can mount our `pi` Harness onto Huawei Cloud AgentArts with **zero pollution** of the core repository.
+适配器在容器内监听 `0.0.0.0:8080`。`GET /ping` 返回 AgentArts 就绪状态 `Healthy`，`POST /invocations` 将冻结契约的 `AuditRequest` 交给 `runPiAuditHarness`，并返回 `AuditResponse`。构建目标为 Linux ARM64。[AgentArts HTTP 入站协议](https://support.huaweicloud.com/highcode-agentarts/agentarts_10_070.html)
 
----
+从仓库根目录构建并做本地容器冒烟：
 
-## How `pi-audit-harness` Mounts onto Huawei Cloud AgentArts
+```sh
+docker buildx build --platform linux/arm64 --load \
+  -f adapters/huawei-agentarts/Dockerfile.agentarts-arm64 \
+  -t crossborder-agentarts:local .
+docker run --rm -p 8080:8080 crossborder-agentarts:local
+adapters/huawei-agentarts/smoke_test_invocations.sh http://127.0.0.1:8080
+```
 
-1. **Managed Runtime Container Protocol (`/invocations` & `/ping`)**:
-   - Huawei Cloud AgentArts Managed Runtime (`托管与运行智能体 -> 运行时`) accepts any custom `linux/arm64` Docker container exposing `POST /invocations` and `GET /ping`.
-   - `packages/pi-audit-harness/src/server.ts` already aliases `/invocations` -> `runPiAuditHarness()` and `/ping` -> health check!
-   - Build & push to Huawei SWR for competition demo:
-     ```bash
-     docker buildx build --platform linux/arm64 -f adapters/huawei-agentarts/Dockerfile.agentarts -t swr.cn-north-4.myhuaweicloud.com/<org>/pi-audit-harness:v1 .
-     ```
-2. **Huawei Cloud MaaS LLM Provider**:
-   - Point `OPENAI_BASE_URL` and `OPENAI_API_KEY` in `.env` to Huawei Cloud ModelArts Studio (MaaS) OpenAI-compatible endpoint (e.g. `DeepSeek-V3` / `Qwen2.5-VL`) using the competition voucher.
-3. **Preliminary Round (`12.15 18:00`) 5 Scoring Checkboxes**:
-   - Upload `rules/` Markdown files into an AgentArts Enterprise Knowledge Base (Rerank enabled) and import `contracts/openapi.yaml` as an MCP/OpenAPI tool to capture the required AgentArts console screenshots (`知识接入`, `工具编排`, `智能体托管/编排`, `效果评估`) for `docs/competition/submissions/初赛作品信息收集表_填写底稿.md`.
+脚本使用 CASE-001 的 v2.0 请求，检查平台健康状态、响应必填字段、案件与版本对应关系、`REJECT` 判定和规则结果。第二个终端可执行脚本。常规 Demo 路由由阶段 3 的内核服务在 8000 端口提供。
+
+部署时使用 SWR 的镜像地址，并按运行时配置传入视觉服务地址。需要接入 ModelArts MaaS 时，为内核配置兼容 OpenAI 的 `OPENAI_BASE_URL` 和 `OPENAI_API_KEY`。用于控制台知识库的规则位于 `rules/`，工具导入使用阶段 5 联调确认的 OpenAPI 文件。

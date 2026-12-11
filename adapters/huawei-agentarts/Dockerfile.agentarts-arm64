@@ -1,19 +1,16 @@
-# Build ARM64 image for Huawei Cloud AgentArts Managed Runtime (SWR):
-# docker buildx build --platform linux/arm64 -f adapters/huawei-agentarts/Dockerfile.agentarts-arm64 -t swr.cn-north-4.myhuaweicloud.com/<org>/pi-audit-harness:v1 .
+# Build from the repository root with docker buildx build --platform linux/arm64.
 FROM node:20-alpine
 
 WORKDIR /app
-
 COPY contracts ./contracts
 COPY rules ./rules
 COPY datasets ./datasets
 COPY packages/pi-audit-harness ./packages/pi-audit-harness
+COPY adapters/huawei-agentarts/runtime.mts ./adapters/huawei-agentarts/runtime.mts
 
 WORKDIR /app/packages/pi-audit-harness
-RUN npm install
+RUN npm install --include=dev
 
-ENV PORT=8000
-EXPOSE 8000
-
-# Exposes GET /ping and POST /invocations per Huawei Cloud AgentArts Runtime spec
-CMD ["npx", "tsx", "src/server.ts"]
+ENV PORT=8080
+EXPOSE 8080
+CMD ["node", "--import", "tsx", "../../adapters/huawei-agentarts/runtime.mts"]
