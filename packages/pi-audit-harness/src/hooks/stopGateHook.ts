@@ -23,60 +23,80 @@ export interface StopGateCheckResult {
   vetoReasons: string[];
 }
 
-/**
- * Kernel Hook #1: `StopGateHook` (In-process `before_stop` deterministic guardrail).
- *
- * Why a Hook instead of Prompting:
- * Prompts are probabilistic; a Stop-Gate Hook deterministically vetoes completion and injects
- * corrective steering back into the `pi` Agent Loop whenever:
- * 1. A verdict is missing verifiable `[x1, y1, x2, y2]` bounding-box evidence;
- * 2. Bounding box coordinates fall outside normalized `[0, 1]` bounds;
- * 3. Underlying critical material has `clarity_score < 0.65`, yet the model hallucinates `PASS`.
- */
+export interface StopGateOptions {
+  anchorClarity?: (anchor: EvidenceAnchor) => number | undefined;
+  anchorExists?: (anchor: EvidenceAnchor) => boolean;
+  deterministicResults?: RuleResultCandidate[];
+}
+
+export function validBBox(value: unknown): value is EvidenceAnchor["bbox"] {
+  return Array.isArray(value) && value.length === 4 &&
+    value.every(n => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 1) &&
+    value[0] < value[2] && value[1] < value[3];
+}
+
+export function validAnchor(value: unknown): value is EvidenceAnchor {
+  if (!value || typeof value !== "object") return false;
+  const anchor = value as EvidenceAnchor;
+  return typeof anchor.file_id === "string" && Boolean(anchor.file_id.trim()) &&
+    ["PACKAGE_IMG", "ATTACHED_LABEL", "CERTIFICATE"].includes(anchor.material_type) &&
+    Number.isInteger(anchor.page) && anchor.page >= 1 && validBBox(anchor.bbox) &&
+    typeof anchor.quote === "string" && Number.isFinite(anchor.confidence) &&
+    anchor.confidence >= 0 && anchor.confidence <= 1;
+}
+
 export function runStopGateHook(
   ruleResults: RuleResultCandidate[],
-  materialClarityMap: Record<string, number>
+  materialClarityMap: Record<string, number>,
+  options: StopGateOptions = {},
 ): StopGateCheckResult {
   const vetoReasons: string[] = [];
-
-  if (!ruleResults || ruleResults.length === 0) {
-    return {
-      approved: false,
-      vetoReasons: ["No rule_results produced; must evaluate applicable rules before stopping."],
-    };
+  const expected = options.deterministicResults;
+  if (!Array.isArray(ruleResults) || (!ruleResults.length && expected?.length !== 0)) {
+    return { approved: false, vetoReasons: ["Evaluate applicable rules before stopping."] };
   }
 
-  for (const rr of ruleResults) {
-    if (!rr.evidence_anchors || rr.evidence_anchors.length === 0) {
-      vetoReasons.push(
-        `Rule ${rr.rule_id} (${rr.verdict}) has 0 evidence_anchors. Attach exact file_id, page, bbox, and quote.`
-      );
+  const seen = new Set<string>();
+  for (const rule of ruleResults) {
+    if (!rule || typeof rule.rule_id !== "string" || typeof rule.rule_version !== "string" ||
+      typeof rule.rule_title !== "string" || typeof rule.reasoning !== "string" ||
+      !["PASS", "REJECT", "UNCERTAIN"].includes(rule.verdict) ||
+      !["BLOCKER", "MAJOR", "ADVISORY"].includes(rule.severity) ||
+      (rule.remediation_suggestion !== undefined && typeof rule.remediation_suggestion !== "string")) {
+      vetoReasons.push("Malformed rule result. Include rule metadata, a valid verdict and reasoning.");
       continue;
     }
-
-    for (const anc of rr.evidence_anchors) {
-      const [x1, y1, x2, y2] = anc.bbox;
-      const validCoords =
-        [x1, y1, x2, y2].every((v) => typeof v === "number" && v >= 0 && v <= 1) &&
-        x2 > x1 &&
-        y2 > y1;
-      if (!validCoords) {
-        vetoReasons.push(
-          `Rule ${rr.rule_id} anchor on ${anc.file_id} has invalid normalized bbox [${anc.bbox.join(", ")}].`
-        );
+    const reference = expected?.find(item => item.rule_id === rule.rule_id);
+    if (seen.has(rule.rule_id) || (expected && (!reference || reference.verdict !== rule.verdict ||
+      reference.rule_version !== rule.rule_version || reference.severity !== rule.severity))) {
+      vetoReasons.push(`Rule ${rule.rule_id} is duplicate, inapplicable or contradicts deterministic verification.`);
+    }
+    seen.add(rule.rule_id);
+    if (!Array.isArray(rule.evidence_anchors) || (rule.verdict !== "UNCERTAIN" && !rule.evidence_anchors.length)) {
+      vetoReasons.push(`Rule ${rule.rule_id} requires a valid evidence anchor for ${rule.verdict}.`);
+      continue;
+    }
+    if (reference && rule.verdict !== "UNCERTAIN" && reference.evidence_anchors.some(required =>
+      !rule.evidence_anchors.some(anchor => validAnchor(anchor) && anchor.file_id === required.file_id &&
+        anchor.page === required.page && anchor.quote.trim() === required.quote.trim() &&
+        anchor.bbox.every((value, index) => Math.abs(value - required.bbox[index]) <= 1e-6)))) {
+      vetoReasons.push(`Rule ${rule.rule_id} omits evidence required by deterministic verification.`);
+    }
+    for (const anchor of rule.evidence_anchors) {
+      if (!validAnchor(anchor) || (options.anchorExists && !options.anchorExists(anchor))) {
+        vetoReasons.push(`Rule ${rule.rule_id} has an invalid or unknown evidence anchor. Check file, page, bbox and verbatim quote.`);
+        continue;
       }
-
-      const clarity = materialClarityMap[anc.file_id];
-      if (clarity !== undefined && clarity < 0.65 && rr.verdict === "PASS") {
-        vetoReasons.push(
-          `Abstention violation on ${rr.rule_id}: material ${anc.file_id} has clarity_score=${clarity} (<0.65), cannot output PASS. Crop/de-glare or output UNCERTAIN.`
-        );
+      if (rule.verdict === "UNCERTAIN") continue;
+      const clarity = options.anchorClarity?.(anchor) ??
+        (Object.hasOwn(materialClarityMap, anchor.file_id) ? materialClarityMap[anchor.file_id] : undefined);
+      if (!anchor.quote.trim() || anchor.confidence <= 0 || (clarity !== undefined && clarity < 0.65)) {
+        vetoReasons.push(`Rule ${rule.rule_id} cannot return ${rule.verdict} on unreadable evidence (${anchor.file_id}, clarity=${clarity ?? "unknown"}).`);
       }
     }
   }
-
-  return {
-    approved: vetoReasons.length === 0,
-    vetoReasons,
-  };
+  for (const reference of expected ?? []) {
+    if (!seen.has(reference.rule_id)) vetoReasons.push(`Missing applicable rule ${reference.rule_id}.`);
+  }
+  return { approved: vetoReasons.length === 0, vetoReasons };
 }

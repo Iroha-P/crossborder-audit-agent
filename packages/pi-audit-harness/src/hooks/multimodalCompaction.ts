@@ -2,8 +2,11 @@ export interface HarnessMessage {
   role: "system" | "user" | "assistant" | "tool";
   content: string;
   embeddedBase64Bytes?: number;
+  imageDataUrl?: string;
+  estimatedImageTokens?: number;
   visualMeta?: {
     fileId: string;
+    page?: number;
     bbox: [number, number, number, number];
     clarityScore: number;
     extractedQuote: string;
@@ -11,36 +14,24 @@ export interface HarnessMessage {
   };
 }
 
-/**
- * Kernel Hook #2: `MultimodalCompactionHook` (`after_tool_result` context folding).
- *
- * Multi-turn active visual zooming (`inspect_visual_region`) produces heavy Base64 image payloads
- * that rapidly exhaust VLM context windows. Once a cropped region's facts are extracted, this hook
- * folds historical raw image payloads into compact `<VerifiedVisualDigest .../>` XML tokens,
- * cutting multi-turn multimodal token cost by >60% while preserving exact bbox provenance.
- */
-export function compactMultimodalHistory(messages: HarnessMessage[]): {
-  compactedMessages: HarnessMessage[];
+function xmlAttribute(value: string): string {
+  return value.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[char]!);
+}
+
+export function compactMultimodalHistory<T extends HarnessMessage>(messages: T[]): {
+  compactedMessages: T[];
   estimatedTokensSaved: number;
 } {
   let estimatedTokensSaved = 0;
-
-  // Keep only the latest unverified visual crop raw; fold all earlier verified visual tool outputs
-  const compactedMessages = messages.map((msg, idx) => {
-    const isOlderTurn = idx < messages.length - 2;
-    if (msg.role === "tool" && isOlderTurn && msg.visualMeta?.verified && msg.embeddedBase64Bytes) {
-      const saved = Math.round(msg.embeddedBase64Bytes / 180);
-      estimatedTokensSaved += saved;
-      const m = msg.visualMeta;
-      return {
-        role: msg.role,
-        content: `<VerifiedVisualDigest file_id="${m.fileId}" bbox="[${m.bbox.join(",")}]" clarity="${m.clarityScore}" quote="${m.extractedQuote}" />`,
-        embeddedBase64Bytes: 0,
-        visualMeta: m,
-      };
-    }
-    return msg;
+  const compactedMessages = messages.map((message, index) => {
+    const meta = message.visualMeta;
+    const consumed = messages.slice(index + 1).some(next => next.role === "assistant");
+    if (!consumed || !meta?.verified || !message.embeddedBase64Bytes) return message;
+    const digest = `<VerifiedVisualDigest file_id="${xmlAttribute(meta.fileId)}" page="${meta.page ?? 1}" bbox="[${meta.bbox.join(",")}]" clarity="${meta.clarityScore}" quote="${xmlAttribute(meta.extractedQuote)}" />`;
+    // Image patch estimate for the demo. Provider billing may differ.
+    const imageTokens = message.estimatedImageTokens ?? Math.ceil(message.embeddedBase64Bytes / 180);
+    estimatedTokensSaved += Math.max(0, imageTokens - Math.ceil(digest.length / 4));
+    return { ...message, content: digest, imageDataUrl: undefined, embeddedBase64Bytes: 0 };
   });
-
   return { compactedMessages, estimatedTokensSaved };
 }
