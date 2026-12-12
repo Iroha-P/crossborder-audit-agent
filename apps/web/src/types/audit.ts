@@ -54,6 +54,8 @@ export interface AgentTraceStep {
   summary: string;
   latency_ms: number;
   status: "SUCCESS" | "WARNING" | "VETO_RETRY";
+  visual_region?: VisualRegion;
+  estimated_visual_tokens_saved?: number;
 }
 
 export interface AuditRequest {
@@ -111,4 +113,42 @@ export interface EvalRunResponse {
   baseline_metrics: VersionMetrics;
   candidate_metrics: VersionMetrics;
   case_diffs: CaseDiffItem[];
+}
+
+export interface CaseEntry {
+  case_id: string;
+  request: AuditRequest;
+  expected_verdict_v1: Verdict;
+  expected_verdict_v2: Verdict;
+}
+
+export interface CaseList {
+  total: number;
+  cases: CaseEntry[];
+}
+
+export interface VisualRegion {
+  file_id: string;
+  page: number;
+  bbox: EvidenceAnchor["bbox"];
+  post_crop_clarity: number;
+  is_legible: boolean;
+  crop_url?: string;
+}
+
+export type EngineMode = "mock" | "live";
+export type SopScenario = "noisy" | "rollback" | "commit";
+
+export interface SopProposal {
+  targetRuleFile: string;
+  reviewerFeedback: string;
+  proposedMarkdownContent?: string;
+}
+
+export interface SopResult {
+  committed: boolean;
+  status: "REJECTED_NOISY_FEEDBACK" | "ROLLED_BACK_ON_REGRESSION" | "COMMITTED_ZERO_REGRESSION" | "STALE_PROPOSAL";
+  critique_reason: string;
+  regression_count: number;
+  evaluation?: EvalRunResponse;
 }

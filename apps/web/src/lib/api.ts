@@ -1,86 +1,85 @@
 import mockBundle from "@/data/audit_samples.json";
-import {
+import type {
+  AuditMaterial,
   AuditRequest,
   AuditResponse,
+  CaseList,
+  EngineMode,
   EvalRunResponse,
   RuleVersion,
+  SopProposal,
+  SopResult,
+  SopScenario,
 } from "@/types/audit";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000";
+const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000").replace(/\/+$/, "");
+const mock = mockBundle as unknown as {
+  dataset: CaseList;
+  audits: Record<string, Record<RuleVersion, AuditResponse>>;
+  evaluation: EvalRunResponse;
+  sop: Record<SopScenario, SopResult>;
+  proposals: Record<SopScenario, SopProposal>;
+};
 
-export interface CanonicalMockPair {
-  request: AuditRequest;
-  response: AuditResponse;
-}
-
-export function getMockCases(): CanonicalMockPair[] {
-  return mockBundle.audit_cases as unknown as CanonicalMockPair[];
-}
-
-export async function executeAudit(
-  request: AuditRequest,
-  mode: "mock" | "live"
-): Promise<AuditResponse> {
-  if (mode === "live") {
-    const res = await fetch(`${API_BASE}/api/v1/audit/run`, {
+async function request<T>(path: string, signal: AbortSignal, body?: object): Promise<T> {
+  const response = await fetch(`${API_BASE}${path}`, {
+    signal,
+    cache: "no-store",
+    ...(body && {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(request),
-    });
-    if (!res.ok) {
-      throw new Error(`Backend audit failed (${res.status})`);
-    }
-    return (await res.json()) as AuditResponse;
+      body: JSON.stringify(body),
+    }),
+  });
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null);
+    throw new Error(`${path} · HTTP ${response.status}${payload?.error ? ` · ${payload.error}` : ""}`);
   }
-
-  // Simulate Huawei AgentArts step-by-step trace latency in Mock mode
-  await new Promise((r) => setTimeout(r, 450));
-  const pairs = getMockCases();
-  const hit =
-    pairs.find((p) => p.request.case_id === request.case_id) || pairs[0];
-  const cloned: AuditResponse = JSON.parse(JSON.stringify(hit.response));
-  cloned.rule_version = request.rule_version;
-  cloned.execution_source = "CONTRACT_MOCK";
-
-  if (request.case_id === "CASE-001" && request.rule_version === "v1.0") {
-    cloned.overall_verdict = "PASS";
-    cloned.summary =
-      "基线 v1.0 放行：B001 v1.0 允许 ±5% 统一纤维公差，水洗标含 4% Spandex 未超阈值（切换至 v2.0 严格版将零容忍拦截）。";
-    cloned.rule_results = cloned.rule_results.map((rr) =>
-      rr.rule_id === "B001"
-        ? {
-            ...rr,
-            rule_version: "v1.0",
-            verdict: "PASS",
-            reasoning:
-              "B001 v1.0 对所有纤维采用 ±5% 宽容度，实测 4.2% Spandex 落在容差内。",
-          }
-        : rr
-    );
-  }
-  return cloned;
+  return response.json();
 }
 
-export async function executeRegressionEval(
-  baselineVersion: RuleVersion,
-  candidateVersion: RuleVersion,
-  mode: "mock" | "live"
-): Promise<EvalRunResponse> {
-  if (mode === "live") {
-    const res = await fetch(`${API_BASE}/api/v1/eval/run`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        baseline_version: baselineVersion,
-        candidate_version: candidateVersion,
-      }),
-    });
-    if (!res.ok) {
-      throw new Error(`Backend eval failed (${res.status})`);
-    }
-    return (await res.json()) as EvalRunResponse;
+export const mockCases = mock.dataset.cases;
+export const mockEvaluation = mock.evaluation;
+
+export function getMockAudit(caseId: string, version: RuleVersion) {
+  return mock.audits[caseId]?.[version];
+}
+
+export async function fetchCases(signal: AbortSignal) {
+  const list = await request<CaseList>("/api/v1/cases", signal);
+  if (!Array.isArray(list.cases) || list.cases.length === 0) {
+    throw new Error("Harness 返回的案例列表为空");
   }
-  await new Promise((r) => setTimeout(r, 350));
-  return mockBundle.regression_eval_sample as unknown as EvalRunResponse;
+  return list.cases;
+}
+
+export async function executeAudit(input: AuditRequest, mode: EngineMode, signal: AbortSignal) {
+  if (mode === "live") return request<AuditResponse>("/api/v1/audit/run", signal, input);
+  const response = getMockAudit(input.case_id, input.rule_version);
+  if (!response) throw new Error(`缺少案例 ${input.case_id} 的回放数据`);
+  return response;
+}
+
+export async function executeRegressionEval(signal: AbortSignal) {
+  return request<EvalRunResponse>("/api/v1/eval/run", signal, {
+    baseline_version: "v1.0",
+    candidate_version: "v2.0",
+  });
+}
+
+export async function evolveSop(scenario: SopScenario, mode: EngineMode, signal: AbortSignal) {
+  if (mode === "mock") return mock.sop[scenario];
+  return request<SopResult>("/api/v1/sop/evolve", signal, mock.proposals[scenario]);
+}
+
+export function getCropUrl(path?: string) {
+  return path ? new URL(path, `${API_BASE}/`).href : undefined;
+}
+
+export function materialPageUrl(material: AuditMaterial, page: number) {
+  if (material.mime_type !== "application/pdf" && !/\.pdf(?:[?#]|$)/i.test(material.file_url)) {
+    return material.file_url;
+  }
+  const path = material.file_url.split(/[?#]/, 1)[0];
+  return `${path.replace(/\.pdf$/i, "")}_page${page}.png${material.file_url.slice(path.length)}`;
 }
