@@ -17,9 +17,10 @@ export const tools = [
     }, required: ["file_id", "bbox", "deglare"], additionalProperties: false },
   } },
   { type: "function", function: {
-    name: "run_tolerance_check",
-    description: "Verify the current case, rule version, declaration and mounted extractions deterministically. The harness supplies all inputs.",
-    parameters: { type: "object", properties: {}, additionalProperties: false },
+    name: "read_page", description: "Read OCR blocks on one material page before citing them.",
+    parameters: { type: "object", properties: {
+      file_id: { type: "string", minLength: 1 }, page: { type: "integer", minimum: 1 },
+    }, required: ["file_id", "page"], additionalProperties: false },
   } },
 ];
 

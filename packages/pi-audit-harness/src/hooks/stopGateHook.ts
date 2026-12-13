@@ -1,3 +1,5 @@
+import { composition } from "../localChecks.js";
+
 export interface EvidenceAnchor {
   file_id: string;
   material_type: "PACKAGE_IMG" | "ATTACHED_LABEL" | "CERTIFICATE";
@@ -76,9 +78,18 @@ export function runStopGateHook(
       vetoReasons.push(`Rule ${rule.rule_id} requires a valid evidence anchor for ${rule.verdict}.`);
       continue;
     }
+    if (rule.verdict !== "UNCERTAIN") {
+      if (!reference?.evidence_anchors.length) {
+        vetoReasons.push("A decisive finding needs independent verification.");
+      }
+      if (rule.rule_id === "B001" && !rule.evidence_anchors.some(anchor =>
+        validAnchor(anchor) && anchor.material_type === "ATTACHED_LABEL" && composition(anchor.quote).size > 0)) {
+        vetoReasons.push("Missing fiber composition on the attached label.");
+      }
+    }
     if (reference && rule.verdict !== "UNCERTAIN" && reference.evidence_anchors.some(required =>
       !rule.evidence_anchors.some(anchor => validAnchor(anchor) && anchor.file_id === required.file_id &&
-        anchor.page === required.page && anchor.quote.trim() === required.quote.trim() &&
+        anchor.material_type === required.material_type && anchor.page === required.page && anchor.quote.trim() === required.quote.trim() &&
         anchor.bbox.every((value, index) => Math.abs(value - required.bbox[index]) <= 1e-6)))) {
       vetoReasons.push(`Rule ${rule.rule_id} omits evidence required by deterministic verification.`);
     }
@@ -88,9 +99,14 @@ export function runStopGateHook(
         continue;
       }
       if (rule.verdict === "UNCERTAIN") continue;
+      if (reference && !reference.evidence_anchors.some(a => a.file_id === anchor.file_id &&
+          a.page === anchor.page && a.material_type === anchor.material_type && a.quote.trim() === anchor.quote.trim() &&
+          a.bbox.every((x, index) => Math.abs(x - anchor.bbox[index]) <= 1e-6))) {
+        vetoReasons.push("Citation does not support this rule.");
+      }
       const clarity = options.anchorClarity?.(anchor) ??
         (Object.hasOwn(materialClarityMap, anchor.file_id) ? materialClarityMap[anchor.file_id] : undefined);
-      if (!anchor.quote.trim() || anchor.confidence <= 0 || (clarity !== undefined && clarity < 0.65)) {
+      if (!anchor.quote.trim() || anchor.confidence <= 0 || (clarity === undefined || !Number.isFinite(clarity) || clarity < 0.65 || clarity > 1)) {
         vetoReasons.push(`Rule ${rule.rule_id} cannot return ${rule.verdict} on unreadable evidence (${anchor.file_id}, clarity=${clarity ?? "unknown"}).`);
       }
     }

@@ -1,10 +1,10 @@
 # 智审跨境协作入口
 
-2026-12-13 · [主计划 v6.1](MASTER_PLAN.md) 待审阅。以下清单尚未执行或派发。主线优先完成业务工程，比赛由封存副本处理。先读 [目录规则](../AGENTS.md)、[旧版验收](VALIDATION.md)、[评测协议](EVAL_BENCHMARK_DESIGN.md)和[复核摘要](GEMINI_FEEDBACK.md)。
+2026-12-13 · [主计划 v6.1](MASTER_PLAN.md) 首批已获批，以下分工为建议。当前由本会话 Codex 执行，未调用其他账号代为验收。主线优先完成业务工程，比赛由封存副本处理。先读 [目录规则](../AGENTS.md)、[旧版验收](VALIDATION.md)、[评测协议](EVAL_BENCHMARK_DESIGN.md)和[复核摘要](GEMINI_FEEDBACK.md)。
 
 ## 从哪里开始
 
-只有一个项目 Git 仓库 [Iroha-P/crossborder-audit-agent](https://github.com/Iroha-P/crossborder-audit-agent)。核对时本地 main、origin/main 与远端 main 均指向 c22b34bf38543b592494988d832eb3c13f8cfb7f。工作区另有未提交改动。只克隆远端会缺少 O2、商品预审、标签改进、独立部署和新报告。用同一份本地快照开展评审，提交建议时给出相对路径、改动依据和复测方式。合并前比较每个文件的起始哈希，避免覆盖另一个人的更新。
+只有一个项目 Git 仓库 [Iroha-P/crossborder-audit-agent](https://github.com/Iroha-P/crossborder-audit-agent)。封存版本为本地 competition-prelim（ef454ff），main 持续迭代。未推送，本地 origin/main 记录为 c22b34b。只克隆远端会缺少 O2、商品预审、标签改进、独立部署和新报告。用同一份本地快照开展评审，提交建议时给出相对路径、改动依据和复测方式。合并前比较每个文件的起始哈希，避免覆盖另一个人的更新。
 
 | 相对路径 | 内容与协作边界 |
 |---|---|
@@ -68,7 +68,7 @@
 
 ### B0 复演检查
 
-在分离副本使用匹配的依赖和独立环境。先核对本机 13000、18010、18011 端口及 Compose 项目归属。与原服务冲突时先安排隔离端口或空闲窗口，不停止其他人的进程。以下是待执行命令。
+在分离副本使用匹配的依赖和独立环境。先核对本机 13000、18010、18011 端口及 Compose 项目归属。与原服务冲突时先安排隔离端口或空闲窗口，不停止其他人的进程。下列为标准复演命令。本次改用独立端口及临时 Compose 文件，细节见[验收记录](VALIDATION.md)。
 
 ~~~sh
 git rev-parse HEAD competition-prelim

@@ -49,10 +49,10 @@ test("StopGate vetoes missing anchors, malformed boxes and unreadable decisive f
     const candidate = { ...rule, evidence_anchors: [{ ...anchor, bbox }] } as RuleResultCandidate;
     assert.equal(runStopGateHook([candidate], {}).approved, false);
   }
-  assert.equal(runStopGateHook([rule], { label: 0.64 }).approved, false);
-  assert.equal(runStopGateHook([rule], { label: 0.65 }).approved, true);
-  assert.equal(runStopGateHook([rule], { label: 0.42 }, { anchorClarity: () => 0.9 }).approved, true);
-  assert.equal(runStopGateHook([rule], { label: 0.95 }, { anchorClarity: () => 0.5 }).approved, false);
+  assert.equal(runStopGateHook([rule], { label: 0.64 }, { deterministicResults: [rule] }).approved, false);
+  assert.equal(runStopGateHook([rule], { label: 0.65 }, { deterministicResults: [rule] }).approved, true);
+  assert.equal(runStopGateHook([rule], { label: 0.42 }, { deterministicResults: [rule], anchorClarity: () => 0.9 }).approved, true);
+  assert.equal(runStopGateHook([rule], { label: 0.95 }, { deterministicResults: [rule], anchorClarity: () => 0.5 }).approved, false);
   assert.equal(runStopGateHook([rule], {}, { deterministicResults: [{ ...rule, verdict: "REJECT" }] }).approved, false);
 });
 
@@ -178,24 +178,26 @@ test("Configured model receives four tools, crop image and StopGate steering bef
     const body = JSON.parse(String(init.body));
     assert.equal(body.model, "test-vision");
     assert.deepEqual(body.tools.map((tool: { function: { name: string } }) => tool.function.name),
-      ["grep_rules", "read_rule_file", "inspect_visual_region", "run_tolerance_check"]);
+      ["grep_rules", "read_rule_file", "inspect_visual_region", "read_page"]);
     turns++;
     const toolCall = (id: string, name: string, args: object) => ({
       id, type: "function", function: { name, arguments: JSON.stringify(args) },
     });
     if (turns === 1) {
-      assert.ok(body.messages.some((message: { content: unknown }) => Array.isArray(message.content)));
+      assert.ok(!JSON.stringify(body.messages).includes("extractions"));
+      assert.ok(!JSON.stringify(body.messages).includes("deterministic_rule_results"));
       const region = baseline.agent_trace.find(step => step.visual_region)?.visual_region!;
       return Response.json({ choices: [{ message: { tool_calls: [
         toolCall("one", "grep_rules", { query: "SOP-00" }),
         toolCall("two", "read_rule_file", { path: "rules/SOP-00-abstention.md" }),
         toolCall("three", "inspect_visual_region", { file_id: region.file_id, page: region.page, bbox: region.bbox, deglare: true }),
-        toolCall("four", "run_tolerance_check", {}),
+        ...baseline.rule_results.flatMap(r => r.evidence_anchors).map((a,i) =>
+          toolCall("read"+i,"read_page",{file_id:a.file_id,page:a.page})),
       ] } }] });
     }
     if (turns === 2) {
-      assert.ok(body.messages.some((message: { content: unknown }) => String(message.content).includes("<VerifiedVisualDigest")));
-      assert.equal(body.messages.filter((message: { role: string }) => message.role === "tool").length, 4);
+      assert.ok(body.messages.some((message: { content: unknown }) => Array.isArray(message.content)));
+      assert.ok(body.messages.some((m:{role:string;content:string}) => m.role==="tool" && m.content.includes("bbox")));
       return Response.json({ choices: [{ message: { content: JSON.stringify({
         rule_results: baseline.rule_results.map(rule => ({ ...rule, verdict: "PASS", evidence_anchors: [] })),
       }) } }] });
@@ -227,7 +229,7 @@ test("Model loop fuses on repeated canonical tool fingerprints", async context =
   });
   const audit = await runPiAuditHarness(fixture("CASE-001"), root, offline);
   assert.equal(calls, 2);
-  assert.equal(audit.overall_verdict, "REJECT");
+  assert.equal(audit.overall_verdict, "UNCERTAIN");
   assert.ok(audit.agent_trace.some(step => /熔断/.test(step.summary) && step.status === "WARNING"));
 });
 
@@ -257,4 +259,54 @@ test("Model loop stops at eight distinct tool rounds", async context => {
   assert.equal(calls, 8);
   assert.equal(audit.overall_verdict, "REJECT");
   assert.ok(audit.agent_trace.some(step => /8 轮/.test(step.summary)));
+});
+
+test("Decisive fiber claims need a trusted reference and the required facts", () => {
+  const rule: RuleResultCandidate = {rule_id:"B001",rule_title:"Fiber",rule_version:"v2.0",severity:"BLOCKER",
+    verdict:"PASS",reasoning:"No fiber content here",evidence_anchors:[{
+      file_id:"label",material_type:"ATTACHED_LABEL",page:1,bbox:[0,0,.5,.5],quote:"WASH COLD",confidence:1
+    }]};
+  assert.equal(runStopGateHook([rule], {label:1}).approved,false);
+  assert.equal(runStopGateHook([rule], {label:1}, {deterministicResults:[rule]}).approved,false);
+});
+
+test("No answer in initial prompt, tolerance tool output or veto feedback", async context => {
+  const key = process.env.OPENAI_API_KEY;
+  process.env.OPENAI_API_KEY = "test-key";
+  context.after(() => { if (key === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = key; });
+  const requests: string[] = [];
+  context.mock.method(globalThis, "fetch", async (url:string, init:RequestInit) => {
+    if (!url.endsWith("/chat/completions")) throw new Error("Offline worker");
+    requests.push(String(init.body));
+    const message = requests.length === 1 ? {tool_calls:[{
+      id:"bad", type:"function", function:{name:"run_tolerance_check", arguments:"{}"}
+    }]} : {content:'{"rule_results":[]}'};
+    return Response.json({choices:[{message}]});
+  });
+  const sample = fixture("CASE-001");
+  const req = {...sample, private_debug:"SENTINEL_PRIVATE", declaration:{...sample.declaration,
+    declared_attributes:{...sample.declaration.declared_attributes, private_note:"SENTINEL_PRIVATE"}}};
+  const audit = await runPiAuditHarness(req,root,offline);
+  assert.ok(requests.length >= 3);
+  assert.ok(requests.every(body => !/deterministic_rule_results|SENTINEL_PRIVATE|contradicts deterministic|Missing applicable rule|disagrees with the declaration/.test(body)));
+  const call = JSON.parse(requests[1]);
+  assert.ok(!call.tools.some((t: {function:{name:string}}) => t.function.name === "run_tolerance_check"));
+  assert.ok(!call.messages.some((m:{role:string;content:string}) => m.role==="tool" && /verdict|reasoning/.test(m.content)));
+  assert.equal(audit.overall_verdict,"UNCERTAIN");
+});
+
+test("Even correct citations must be read in the current run", async context => {
+  const key = process.env.OPENAI_API_KEY;
+  process.env.OPENAI_API_KEY = "test-key";
+  context.after(() => { if (key === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = key; });
+  const req = fixture("CASE-001");
+  const control = await runPiAuditHarness(req, root, {...offline, deterministic: true});
+  assert.equal(control.overall_verdict, "REJECT");
+  context.mock.method(globalThis, "fetch", async (url:string) => {
+    if (!url.endsWith("/chat/completions")) throw new Error("Offline worker");
+    return Response.json({choices:[{message:{content: JSON.stringify({rule_results: control.rule_results})}}]});
+  });
+  const result = await runPiAuditHarness(req, root, offline);
+  assert.equal(result.overall_verdict, "UNCERTAIN");
+  assert.ok(result.agent_trace.some(step => step.status === "VETO_RETRY"));
 });

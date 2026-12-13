@@ -1,0 +1,37 @@
+{
+  "manifest_sha256": "bd5241b86961868c58abd7255cfc0a315511b10f3f0634e7dcf22e3d579127cb",
+  "units": 64,
+  "pages": 93,
+  "rules": 62,
+  "rules_with_examples": 12,
+  "implemented": [
+    "R010",
+    "R014",
+    "R041",
+    "R048"
+  ],
+  "errors": 0,
+  "structure_issues": 0,
+  "content_issues": 18,
+  "unsupported": 48,
+  "required_fields": 29,
+  "supported_fields": 19,
+  "definite_reference_cases": 12,
+  "sufficient_cases": 8,
+  "evaluated": 16,
+  "correct": 12,
+  "definite": 8,
+  "evidence_lines": 27,
+  "matched_lines": 21,
+  "incorrect_pass": 0,
+  "annotation_tasks": 3,
+  "annotation_matches": 2,
+  "field_precision": 0.7037037037037037,
+  "field_recall": 0.6551724137931034,
+  "case_sufficiency": 0.6666666666666666,
+  "reference_labels": {
+    "pass": 24,
+    "reject": 28,
+    "ambiguous": 12
+  }
+}

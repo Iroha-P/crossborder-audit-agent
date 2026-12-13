@@ -4,14 +4,14 @@ from datetime import date
 from decimal import Decimal
 import json
 import re
-import unicodedata
+from evidence_score import audit_evidence, evidence_matches, iou, norm
 from prepare import DEV, RULES, LOCAL, check, rows, PIN
 
 SUPPORTED = {'R010', 'R014', 'R041', 'R048'}
 
 
-def norm(s):
-    return unicodedata.normalize('NFKC', s).strip()
+class MissingEvidence(ValueError):
+    """An expected domain gap rather than a failed execution."""
 
 
 def model(s):
@@ -31,7 +31,7 @@ def batch(s):
 def grams(s):
     m = re.fullmatch(r'([+-]?[0-9]+(?:\.[0-9]+)?)\s*(kg|g|mg)', s, re.I)
     if not m:
-        raise ValueError('unreadable weight')
+        raise MissingEvidence('unreadable weight')
     return Decimal(m[1]) * {'kg': 1000, 'g': 1, 'mg': Decimal('0.001')}[m[2].lower()]
 
 
@@ -41,15 +41,26 @@ def weight(a, b):
 
 def validity(issued, start, end, review, withdrawn):
     if withdrawn < issued:
-        raise ValueError('withdrawal precedes issue')
+        raise MissingEvidence('withdrawal precedes issue')
     return start <= review <= end and review < withdrawn
 
 
 def scan(unit, ocr):
+    if not isinstance(unit.get('metadata'), dict):
+        raise TypeError('Invalid unit metadata')
     context = unit['metadata'].get('material_context', {})
-    return [dict(line, material_id=m['material_id'], page_index=m['page_index'],
-                 role=m['role'], face=context.get(m['material_id'], {}).get('face_id'))
-            for m in unit['materials'] for line in ocr[m['relative_path']]]
+    result = []
+    for m in unit['materials']:
+        ctx = context.get(m['material_id'], {})
+        # OCR is observation only. It cannot authorize a material binding.
+        skus = {item['sku_id'] for item in (m, ctx) if item.get('sku_id')}
+        matched = len(skus) == 1 and all(item.get('binding', 'MATCHED') == 'MATCHED' for item in (m, ctx))
+        for line in ocr[m['relative_path']]:
+            result.append(dict(line, material_id=m['material_id'], page_index=m['page_index'],
+                               role=m['role'], face=ctx.get('face_id'),
+                               sku_id=next(iter(skus)) if matched else None,
+                               binding='MATCHED' if matched or unit['rule_id'] != 'R041' else 'UNVERIFIED'))
+    return result
 
 
 def confidence(line):
@@ -68,10 +79,10 @@ def decide(unit, lines):
                 and norm(l['text']).partition(':')[0].strip() == name]
         evidence.extend(hits)
         if len(hits) != 1 or confidence(hits[0]) < 0.65:
-            raise ValueError('missing, uncertain or conflicting ' + name)
+            raise MissingEvidence('missing, uncertain or conflicting ' + name)
         value = norm(hits[0]['text']).partition(':')[2].strip()
         if not value:
-            raise ValueError('unreadable ' + name)
+            raise MissingEvidence('unreadable ' + name)
         return value
 
     if code not in SUPPORTED or unit['rule_version'] != '3.0':
@@ -82,19 +93,25 @@ def decide(unit, lines):
             field('兼容型号')
             declared = meta['declared_model']
             if not declared or not model(declared):
-                raise ValueError('missing declaration')
+                raise MissingEvidence('missing declaration')
             ok = model(main) == model(declared)
         elif code == 'R014':
             ok = batch(field('批次号'))
         elif code == 'R041':
             a, b = [grams(field('标称重量', side)) for side in ('front', 'back')]
+            front, back = evidence
+            sku = front.get('sku_id')
+            if (not sku or sku != back.get('sku_id') or not front.get('material_id')
+                    or not back.get('material_id') or front['material_id'] == back['material_id']
+                    or any(e.get('binding', 'MATCHED') != 'MATCHED' for e in evidence)):
+                raise MissingEvidence('unverified or conflicting product binding')
             ok = weight(a, b)
         else:
             values = [field(k) for k in ('签发日', '有效起始日', '有效截止日')]
             values.extend([unit['review_date'], meta['withdrawal_date']])
             ok = validity(*map(date.fromisoformat, values))
         return 'pass' if ok else 'reject', evidence, 'comparison'
-    except (KeyError, TypeError, ValueError) as exc:
+    except MissingEvidence as exc:
         return 'ambiguous', evidence, str(exc)
 
 
@@ -105,24 +122,15 @@ def predict(inputs, ocr, rules):
         key = (unit['rule_id'], unit['rule_version'])
         if uid in predictions or key not in rules:
             raise ValueError((uid, key))
-        label, evidence, reason = decide(unit, scan(unit, ocr))
-        predictions[uid] = dict(key='o2/' + '@'.join(key), label=label, evidence=evidence, reason=reason)
+        try:
+            lines = scan(unit, ocr) if key[0] in SUPPORTED and key[1] == '3.0' else []
+            label, evidence, reason = decide(unit, lines)
+            status = 'unsupported' if label is None else 'ok'
+        except Exception as exc:
+            # A unit's execution failure must be visible, never scored as an abstention.
+            status, label, evidence, reason = 'error', None, [], type(exc).__name__
+        predictions[uid] = dict(key='o2/' + '@'.join(key), execution_status=status, label=label, evidence=evidence, reason=reason)
     return predictions
-
-
-def iou(a, b):
-    def area(box):
-        x, y, X, Y = box
-        return max(0, X - x) * max(0, Y - y)
-    overlap = area([max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])])
-    return overlap / (area(a) + area(b) - overlap or 1)
-
-
-def evidence_matches(e, gold):
-    return any(ref['material_id'] == e['material_id'] and ref['page_index'] == e['page_index']
-               and f.get('readable') and norm(f['text']) == norm(e['text'])
-               and iou(e['bbox'], f['bbox']) >= .5
-               for ref in gold['evidence'] for f in ref.get('visible_facts', []))
 
 
 def annotate(inputs, ocr):
@@ -144,17 +152,39 @@ def annotate(inputs, ocr):
 def score(inputs, preds, annotations):
     labels = rows(DEV / 'references/audit_gold.jsonl')
     gold = {l['audit_unit_id']: l for l in labels}
-    if len(labels) != len(preds) or gold.keys() != preds.keys():
+    if len(inputs) != len(labels) or len(labels) != len(preds) or gold.keys() != preds.keys() or {i['audit_unit_id'] for i in inputs} != gold.keys():
         raise ValueError('Reference IDs do not match')
-    counts = Counter()
+    counts = Counter(errors=0, structure_issues=0, content_issues=0)
+    diagnostics = {}
     for i in inputs:
         uid = i['audit_unit_id']
         p, g = preds[uid], gold[uid]
         if any(i[k] != g[k] for k in ('sample_id','rule_id','rule_version')):
             raise ValueError(uid)
-        if p['label'] is None:
+        if p['key'] != 'o2/' + i['rule_id'] + '@' + i['rule_version']:
+            raise ValueError('Prediction version mismatch')
+        if p['execution_status'] != 'ok' and (p['label'] is not None or p['evidence']):
+            raise ValueError('Failed or unsupported predictions cannot carry a verdict or evidence')
+        if p['execution_status'] == 'unsupported':
+            if i['rule_id'] in SUPPORTED and i['rule_version'] == '3.0':
+                raise ValueError('Implemented unit cannot be skipped')
             counts['unsupported'] += 1
             continue
+        if p['execution_status'] == 'error':
+            counts['errors'] += 1
+        evidence = audit_evidence(i, p['evidence'], g)
+        diagnostics[uid] = evidence
+        counts['required_fields'] += evidence['required']
+        counts['supported_fields'] += evidence['matches']
+        for issue in ('structure_issues', 'content_issues'):
+            counts[issue] += len(evidence[issue])
+        if g['label'] != 'ambiguous':
+            counts['definite_reference_cases'] += 1
+            counts['sufficient_cases'] += int(evidence['sufficient'] and p['execution_status'] == 'ok')
+        if p['execution_status'] == 'error':
+            continue
+        if p['execution_status'] != 'ok' or p['label'] not in ('pass','reject','ambiguous'):
+            raise ValueError('Invalid status or label')
         counts['evaluated'] += 1
         counts['correct'] += int(p['label'] == g['label'])
         counts['definite'] += int(p['label'] != 'ambiguous')
@@ -167,6 +197,11 @@ def score(inputs, preds, annotations):
         expected = a['expected_value']
         counts['annotation_matches'] += int(box is not None and value == (norm(expected) if expected else None)
                                             and iou(box, a['expected_bbox']) >= a['bbox_iou_min'])
+    (LOCAL / 'evidence-diagnostics.json').write_text(json.dumps(diagnostics, ensure_ascii=False, indent=2))
+    for metric, num, den in [('field_precision','supported_fields','evidence_lines'),
+                             ('field_recall','supported_fields','required_fields'),
+                             ('case_sufficiency','sufficient_cases','definite_reference_cases')]:
+        counts[metric] = counts[num] / counts[den] if counts[den] else None
     return dict(counts, reference_labels=dict(Counter(l['label'] for l in labels)))
 
 
@@ -182,6 +217,13 @@ def main():
     rules = {(r['rule_id'], r['version']): r for r in base + advanced}
     if len(rules) != 62 or len(advanced) != 60:
         raise ValueError('Unexpected catalog')
+    # Only the hash-verified teaching package guarantees one object per sample.
+    # Never infer a real merchant SKU from co-occurrence in a request.
+    for u in inputs:
+        if u['rule_id'] == 'R041':
+            for ctx in u['metadata']['material_context'].values():
+                ctx.setdefault('sku_id', u['sample_id'])
+                ctx.setdefault('binding', 'MATCHED')
     pred = predict(inputs, ocr, rules)
     annotations = annotate(inputs, ocr)
     (LOCAL / 'predictions.json').write_text(json.dumps([pred, annotations], ensure_ascii=False, indent=2))
