@@ -1,3 +1,4 @@
+import { reviewListing, validListing } from "./listingReview.js";
 import http from "node:http";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
@@ -5,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { runPiAuditHarness, type HarnessOptions, type AuditRequestPayload } from "./harness.js";
 import { readDataset, runRegressionEvaluation, type EvalRequest } from "./evaluator.js";
 import { SopEvolutionGate, type SopPatchProposal } from "./hooks/sopEvolutionGateHook.js";
+import { fibers, reviewLabel, type LabelScan } from "./labelReview.js";
 import { contractValidator } from "./schema.js";
 
 const packageRoot = fileURLToPath(new URL(import.meta.url.includes("/dist/src/") ? "../../" : "../", import.meta.url));
@@ -22,16 +24,21 @@ function sendJson(res: http.ServerResponse, status: number, payload: unknown): v
   res.end(JSON.stringify(payload));
 }
 
-async function readJson(req: http.IncomingMessage): Promise<unknown> {
+async function readBytes(req: http.IncomingMessage, limit: number) {
   const chunks: Buffer[] = [];
   let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > 1024 * 1024) throw new BadRequest("JSON request exceeds 1 MiB");
+    if (size > limit) throw new BadRequest("Request too large");
     chunks.push(chunk);
   }
+  return Buffer.concat(chunks);
+}
+
+async function readJson(req: http.IncomingMessage): Promise<unknown> {
+  const raw = await readBytes(req, 1024 * 1024);
   try {
-    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+    return JSON.parse(raw.toString("utf8"));
   } catch {
     throw new BadRequest("Invalid JSON request");
   }
@@ -67,6 +74,36 @@ export function createHarnessServer(root = repoRoot, options: HarnessOptions = {
     }
 
     try {
+      if (req.method === "POST" && pathname === "/api/v1/audit/listings") {
+        const input = await readJson(req);
+        if (!Array.isArray(input) || !input.length || input.length > 500 ||
+            !input.every(validListing) || new Set(input.map(r => r.product_id)).size !== input.length) {
+          throw new BadRequest("Provide 1–500 distinct product IDs, titles and arrays of single-line evidence.");
+        }
+        res.setHeader("Cache-Control", "no-store");
+        return sendJson(res, 200, { items: input.map(reviewListing) });
+      }
+      if (req.method === "POST" && pathname === "/api/v1/audit/label") {
+        const fiber = new URL(req.url!, "http://localhost").searchParams.get("fiber") ?? "";
+        const mime = req.headers["content-type"] ?? "";
+        if (!fibers.includes(fiber) || !["image/png", "image/jpeg"].includes(mime)) {
+          throw new BadRequest("Expected a supported fiber and PNG or JPEG");
+        }
+        const bytes = await readBytes(req, 4 * 1024 * 1024);
+        const base = options.visionWorkerUrl || process.env.VISION_WORKER_URL || "http://127.0.0.1:8001";
+        const manual = { verdict: "UNCERTAIN", error: "OCR unavailable. Manual review required." };
+        try {
+          const scan = await fetch(new URL("/api/v1/vision/ocr", base), {
+            method: "POST", headers: { "Content-Type": mime }, body: new Uint8Array(bytes),
+            redirect: "error", signal: AbortSignal.timeout(16000),
+          });
+          if (scan.status === 422) return sendJson(res, 422, { error: "Invalid image" });
+          if (!scan.ok) return sendJson(res, 503, manual);
+          return sendJson(res, 200, reviewLabel(await scan.json() as LabelScan, fiber));
+        } catch {
+          return sendJson(res, 503, manual);
+        }
+      }
       if (req.method === "GET" && pathname === "/api/v1/cases") return sendJson(res, 200, readDataset(root));
       if (req.method === "GET" && pathname.startsWith("/api/v1/audit/crops/")) {
         const image = crops.get(pathname.slice("/api/v1/audit/crops/".length));

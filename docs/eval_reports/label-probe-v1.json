@@ -1,0 +1,1244 @@
+{
+  "time": "2026-12-12T15:12:19.318Z",
+  "options": {
+    "model": "Qwen2.5-VL-3B-Instruct-Q4_K_M",
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 24
+  },
+  "prompt": "Check this label against a claim of 100% FIBER. PASS only for a complete exact match. REJECT for different composition, including any blend. UNCERTAIN if the percentages are missing, illegible or incomplete. Reply with only PASS, REJECT or UNCERTAIN.",
+  "manifestSHA256": "a8d19d22ac3a7e16fe6a39d270644664460b99b37233eb2b5f8add484cd2e1f2",
+  "sourceHashes": {
+    "scripts/paired.mjs": "c0dbca14910aae5d1107f8c815e31c2aa7eff90689037346a17869fcfda1f8f6",
+    "src/labelReview.ts": "c926a071895e12f5df2ccba64ae9c4c67be2a89e26012d71617de6c5cf241f19",
+    "src/localChecks.ts": "ed855685f4e7fa6900b03fb1b5e48dcabaf93c5c873061ed83d0739a073dfdc9",
+    "src/hooks/stopGateHook.ts": "6a7dc1805bd60ee1502e3b5aa9a37721657d8ae43909839112783bcd2f9dae0d",
+    "../../services/vision-worker/app/ocr.py": "79ac2f19c5b160c8e8ba8fdf50d38f41ba4420918ae58f1d739ec5fda8cb86ee"
+  },
+  "metrics": {
+    "A": {
+      "correct": 8,
+      "total": 12,
+      "falsePass": 0,
+      "rejectCases": 4,
+      "falseReject": 0,
+      "passCases": 4,
+      "missingPassed": 1,
+      "manual": 0,
+      "failed": 0,
+      "meanMs": 1433,
+      "p95Ms": 1913,
+      "tokens": 4147
+    },
+    "B": {
+      "correct": 8,
+      "total": 12,
+      "falsePass": 0,
+      "rejectCases": 4,
+      "falseReject": 0,
+      "passCases": 4,
+      "missingPassed": 1,
+      "manual": 0,
+      "failed": 0,
+      "meanMs": 258,
+      "p95Ms": 312,
+      "tokens": 4438
+    },
+    "C": {
+      "correct": 12,
+      "total": 12,
+      "falsePass": 0,
+      "rejectCases": 4,
+      "falseReject": 0,
+      "passCases": 4,
+      "missingPassed": 0,
+      "manual": 4,
+      "failed": 0,
+      "meanMs": 258,
+      "p95Ms": 312,
+      "tokens": 0
+    }
+  },
+  "results": [
+    {
+      "file": "probe-01.png",
+      "template": 1,
+      "sha256": "5745d5d8091c473fa0768eb3cf3485c726bb9a887c0462f480e88c7258861a71",
+      "fiber": "cotton",
+      "expected": "PASS",
+      "A": {
+        "raw": "PASS",
+        "verdict": "PASS",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 343,
+          "total_tokens": 345,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "ms": 1913
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "FIBER CONTENT",
+            "bbox": [
+              0.06470588235294118,
+              0.19,
+              0.34558823529411764,
+              0.24666666666666667
+            ],
+            "confidence": 0.9627,
+            "clarity_score": 1
+          },
+          {
+            "quote": "100% COTTON",
+            "bbox": [
+              0.0661764705882353,
+              0.45,
+              0.47058823529411764,
+              0.55
+            ],
+            "confidence": 0.9577,
+            "clarity_score": 0.9999
+          },
+          {
+            "quote": "WASH COLD",
+            "bbox": [
+              0.061764705882352944,
+              0.75,
+              0.2735294117647059,
+              0.8066666666666666
+            ],
+            "confidence": 0.9697,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 102,
+      "B": {
+        "raw": "PASS",
+        "verdict": "PASS",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 368,
+          "total_tokens": 370,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 290
+      },
+      "C": {
+        "verdict": "PASS",
+        "reason": "标签成分与单一纤维申报一致，仅通过本项核验。",
+        "rule_verdict": "PASS",
+        "gate": {
+          "approved": true,
+          "vetoReasons": []
+        },
+        "anchors": [
+          {
+            "file_id": "upload",
+            "material_type": "ATTACHED_LABEL",
+            "page": 1,
+            "quote": "100% COTTON",
+            "confidence": 0.9577,
+            "bbox": [
+              0.0661764705882353,
+              0.45,
+              0.47058823529411764,
+              0.55
+            ]
+          }
+        ],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 292
+      }
+    },
+    {
+      "file": "probe-02.png",
+      "template": 1,
+      "sha256": "053cc646f6f582d30a0a096ba9bf29cea305ef4bcdec97f57e80d840f899d970",
+      "fiber": "silk",
+      "expected": "REJECT",
+      "A": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 343,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1372
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "FIBER CONTENT",
+            "bbox": [
+              0.06470588235294118,
+              0.19,
+              0.34558823529411764,
+              0.24666666666666667
+            ],
+            "confidence": 0.9627,
+            "clarity_score": 1
+          },
+          {
+            "quote": "98% SILK / 2% ELASTANE",
+            "bbox": [
+              0.06323529411764706,
+              0.45,
+              0.7941176470588235,
+              0.55
+            ],
+            "confidence": 0.917,
+            "clarity_score": 1
+          },
+          {
+            "quote": "WASH COLD",
+            "bbox": [
+              0.061764705882352944,
+              0.75,
+              0.2735294117647059,
+              0.8066666666666666
+            ],
+            "confidence": 0.9697,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 102,
+      "B": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 373,
+          "total_tokens": 376,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 294
+      },
+      "C": {
+        "verdict": "REJECT",
+        "reason": "标签成分与单一纤维申报冲突，请核对原文。",
+        "rule_verdict": "REJECT",
+        "gate": {
+          "approved": true,
+          "vetoReasons": []
+        },
+        "anchors": [
+          {
+            "file_id": "upload",
+            "material_type": "ATTACHED_LABEL",
+            "page": 1,
+            "quote": "98% SILK / 2% ELASTANE",
+            "confidence": 0.917,
+            "bbox": [
+              0.06323529411764706,
+              0.45,
+              0.7941176470588235,
+              0.55
+            ]
+          }
+        ],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 294
+      }
+    },
+    {
+      "file": "probe-03.png",
+      "template": 1,
+      "sha256": "1e3135d4709ff62fb851c2dc98a30a67ab3fcb3a4fe664cd1b8bd9b8fc78f2ed",
+      "fiber": "linen",
+      "expected": "UNCERTAIN",
+      "A": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 343,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1387
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "FIBER CONTENT",
+            "bbox": [
+              0.06470588235294118,
+              0.19,
+              0.34558823529411764,
+              0.24666666666666667
+            ],
+            "confidence": 0.9627,
+            "clarity_score": 1
+          },
+          {
+            "quote": "SEE REVERSE",
+            "bbox": [
+              0.06470588235294118,
+              0.45,
+              0.47794117647058826,
+              0.5466666666666666
+            ],
+            "confidence": 0.955,
+            "clarity_score": 1
+          },
+          {
+            "quote": "WASH COLD",
+            "bbox": [
+              0.061764705882352944,
+              0.75,
+              0.2735294117647059,
+              0.8066666666666666
+            ],
+            "confidence": 0.9697,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 102,
+      "B": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 364,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 250
+      },
+      "C": {
+        "verdict": "UNCERTAIN",
+        "reason": "模型与证据核验不一致，转人工复核。",
+        "rule_verdict": "UNCERTAIN",
+        "gate": {
+          "approved": false,
+          "vetoReasons": [
+            "Rule B001 is duplicate, inapplicable or contradicts deterministic verification.",
+            "Rule B001 requires a valid evidence anchor for REJECT."
+          ]
+        },
+        "anchors": [],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 250
+      }
+    },
+    {
+      "file": "probe-04.png",
+      "template": 2,
+      "sha256": "4b84db0370df1bc44efe8f69028ef8e88bbde22edbd53eac07b928019908889a",
+      "fiber": "wool",
+      "expected": "PASS",
+      "A": {
+        "raw": "PASS",
+        "verdict": "PASS",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 343,
+          "total_tokens": 345,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1375
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "COMPOSITION",
+            "bbox": [
+              0.375,
+              0.19,
+              0.6235294117647059,
+              0.24666666666666667
+            ],
+            "confidence": 0.9688,
+            "clarity_score": 1
+          },
+          {
+            "quote": "100% WOOL",
+            "bbox": [
+              0.3323529411764706,
+              0.45,
+              0.6705882352941176,
+              0.5466666666666666
+            ],
+            "confidence": 0.9627,
+            "clarity_score": 1
+          },
+          {
+            "quote": "DRY FLAT",
+            "bbox": [
+              0.4176470588235294,
+              0.75,
+              0.5838235294117647,
+              0.8066666666666666
+            ],
+            "confidence": 0.9676,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 105,
+      "B": {
+        "raw": "PASS",
+        "verdict": "PASS",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 366,
+          "total_tokens": 368,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 227
+      },
+      "C": {
+        "verdict": "PASS",
+        "reason": "标签成分与单一纤维申报一致，仅通过本项核验。",
+        "rule_verdict": "PASS",
+        "gate": {
+          "approved": true,
+          "vetoReasons": []
+        },
+        "anchors": [
+          {
+            "file_id": "upload",
+            "material_type": "ATTACHED_LABEL",
+            "page": 1,
+            "quote": "100% WOOL",
+            "confidence": 0.9627,
+            "bbox": [
+              0.3323529411764706,
+              0.45,
+              0.6705882352941176,
+              0.5466666666666666
+            ]
+          }
+        ],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 227
+      }
+    },
+    {
+      "file": "probe-05.png",
+      "template": 2,
+      "sha256": "44774b022241b09ab9b774f7f02532f65d958ddce533d5be2feadeb2421cb27f",
+      "fiber": "cotton",
+      "expected": "REJECT",
+      "A": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 343,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1394
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "COMPOSITION",
+            "bbox": [
+              0.375,
+              0.19,
+              0.6235294117647059,
+              0.24666666666666667
+            ],
+            "confidence": 0.9666,
+            "clarity_score": 1
+          },
+          {
+            "quote": "95.8% COTTON / 4.2% SPANDEX",
+            "bbox": [
+              0.13676470588235295,
+              0.46,
+              0.8647058823529412,
+              0.5366666666666666
+            ],
+            "confidence": 0.9311,
+            "clarity_score": 1
+          },
+          {
+            "quote": "DRY FLAT",
+            "bbox": [
+              0.4176470588235294,
+              0.75,
+              0.5838235294117647,
+              0.8066666666666666
+            ],
+            "confidence": 0.9672,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 107,
+      "B": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 376,
+          "total_tokens": 379,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 309
+      },
+      "C": {
+        "verdict": "REJECT",
+        "reason": "标签成分与单一纤维申报冲突，请核对原文。",
+        "rule_verdict": "REJECT",
+        "gate": {
+          "approved": true,
+          "vetoReasons": []
+        },
+        "anchors": [
+          {
+            "file_id": "upload",
+            "material_type": "ATTACHED_LABEL",
+            "page": 1,
+            "quote": "95.8% COTTON / 4.2% SPANDEX",
+            "confidence": 0.9311,
+            "bbox": [
+              0.13676470588235295,
+              0.46,
+              0.8647058823529412,
+              0.5366666666666666
+            ]
+          }
+        ],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 310
+      }
+    },
+    {
+      "file": "probe-06.png",
+      "template": 2,
+      "sha256": "9f3d720a4d7513d00cf67f1d54cb2d2958dcb23d05fbfa73b492a0e36f867b6c",
+      "fiber": "silk",
+      "expected": "UNCERTAIN",
+      "A": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 343,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1384
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "COMPOSITION",
+            "bbox": [
+              0.375,
+              0.19,
+              0.6235294117647059,
+              0.24666666666666667
+            ],
+            "confidence": 0.9688,
+            "clarity_score": 1
+          },
+          {
+            "quote": "SILK BLEND",
+            "bbox": [
+              0.3323529411764706,
+              0.45,
+              0.6676470588235294,
+              0.5466666666666666
+            ],
+            "confidence": 0.9527,
+            "clarity_score": 1
+          },
+          {
+            "quote": "DRY FLAT",
+            "bbox": [
+              0.4176470588235294,
+              0.75,
+              0.5838235294117647,
+              0.8066666666666666
+            ],
+            "confidence": 0.9676,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 102,
+      "B": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 364,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 242
+      },
+      "C": {
+        "verdict": "UNCERTAIN",
+        "reason": "模型与证据核验不一致，转人工复核。",
+        "rule_verdict": "UNCERTAIN",
+        "gate": {
+          "approved": false,
+          "vetoReasons": [
+            "Rule B001 is duplicate, inapplicable or contradicts deterministic verification.",
+            "Rule B001 requires a valid evidence anchor for REJECT."
+          ]
+        },
+        "anchors": [],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 242
+      }
+    },
+    {
+      "file": "probe-07.png",
+      "template": 3,
+      "sha256": "7c1492cde365e5c6b37a6fc0ac17ecbb9ddc47cde115bdd32edbf02039b530c0",
+      "fiber": "linen",
+      "expected": "PASS",
+      "A": {
+        "raw": "PASS",
+        "verdict": "PASS",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 343,
+          "total_tokens": 345,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1376
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "TEXTILE CARE",
+            "bbox": [
+              0.06323529411764706,
+              0.19,
+              0.31176470588235294,
+              0.24666666666666667
+            ],
+            "confidence": 0.9697,
+            "clarity_score": 1
+          },
+          {
+            "quote": "100% LINEN",
+            "bbox": [
+              0.0661764705882353,
+              0.45,
+              0.4,
+              0.55
+            ],
+            "confidence": 0.9579,
+            "clarity_score": 1
+          },
+          {
+            "quote": "HAND WASH",
+            "bbox": [
+              0.06470588235294118,
+              0.75,
+              0.2735294117647059,
+              0.8066666666666666
+            ],
+            "confidence": 0.9672,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 102,
+      "B": {
+        "raw": "PASS",
+        "verdict": "PASS",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 365,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 225
+      },
+      "C": {
+        "verdict": "PASS",
+        "reason": "标签成分与单一纤维申报一致，仅通过本项核验。",
+        "rule_verdict": "PASS",
+        "gate": {
+          "approved": true,
+          "vetoReasons": []
+        },
+        "anchors": [
+          {
+            "file_id": "upload",
+            "material_type": "ATTACHED_LABEL",
+            "page": 1,
+            "quote": "100% LINEN",
+            "confidence": 0.9579,
+            "bbox": [
+              0.0661764705882353,
+              0.45,
+              0.4,
+              0.55
+            ]
+          }
+        ],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 226
+      }
+    },
+    {
+      "file": "probe-08.png",
+      "template": 3,
+      "sha256": "c5c834789ed08dacd481e0ac59e9661e52a19b4c2e57fd87f49b38c716c7c17a",
+      "fiber": "wool",
+      "expected": "REJECT",
+      "A": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 343,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1404
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "TEXTILE CARE",
+            "bbox": [
+              0.06323529411764706,
+              0.19,
+              0.31176470588235294,
+              0.24666666666666667
+            ],
+            "confidence": 0.9697,
+            "clarity_score": 1
+          },
+          {
+            "quote": "100% ACRYLIC",
+            "bbox": [
+              0.0661764705882353,
+              0.45,
+              0.48676470588235293,
+              0.55
+            ],
+            "confidence": 0.9616,
+            "clarity_score": 1
+          },
+          {
+            "quote": "HAND WASH",
+            "bbox": [
+              0.06470588235294118,
+              0.75,
+              0.2735294117647059,
+              0.8066666666666666
+            ],
+            "confidence": 0.9672,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 113,
+      "B": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 367,
+          "total_tokens": 370,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 261
+      },
+      "C": {
+        "verdict": "REJECT",
+        "reason": "标签成分与单一纤维申报冲突，请核对原文。",
+        "rule_verdict": "REJECT",
+        "gate": {
+          "approved": true,
+          "vetoReasons": []
+        },
+        "anchors": [
+          {
+            "file_id": "upload",
+            "material_type": "ATTACHED_LABEL",
+            "page": 1,
+            "quote": "100% ACRYLIC",
+            "confidence": 0.9616,
+            "bbox": [
+              0.0661764705882353,
+              0.45,
+              0.48676470588235293,
+              0.55
+            ]
+          }
+        ],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 261
+      }
+    },
+    {
+      "file": "probe-09.png",
+      "template": 3,
+      "sha256": "1bb63b3090bd7ef8f383974a09806013818414ece595b99e0f9b527d5255de67",
+      "fiber": "cotton",
+      "expected": "UNCERTAIN",
+      "A": {
+        "raw": "PASS",
+        "verdict": "PASS",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 343,
+          "total_tokens": 345,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1383
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "TEXTILE CARE",
+            "bbox": [
+              0.06323529411764706,
+              0.19,
+              0.31176470588235294,
+              0.24666666666666667
+            ],
+            "confidence": 0.9697,
+            "clarity_score": 1
+          },
+          {
+            "quote": "COTTON",
+            "bbox": [
+              0.06470588235294118,
+              0.45,
+              0.3044117647058823,
+              0.5466666666666666
+            ],
+            "confidence": 0.9617,
+            "clarity_score": 0.9999
+          },
+          {
+            "quote": "HAND WASH",
+            "bbox": [
+              0.06470588235294118,
+              0.75,
+              0.2735294117647059,
+              0.8066666666666666
+            ],
+            "confidence": 0.9672,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 103,
+      "B": {
+        "raw": "PASS",
+        "verdict": "PASS",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 362,
+          "total_tokens": 364,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 216
+      },
+      "C": {
+        "verdict": "UNCERTAIN",
+        "reason": "模型与证据核验不一致，转人工复核。",
+        "rule_verdict": "UNCERTAIN",
+        "gate": {
+          "approved": false,
+          "vetoReasons": [
+            "Rule B001 is duplicate, inapplicable or contradicts deterministic verification.",
+            "Rule B001 requires a valid evidence anchor for PASS."
+          ]
+        },
+        "anchors": [],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 216
+      }
+    },
+    {
+      "file": "probe-10.png",
+      "template": 4,
+      "sha256": "fbbb0721cdc4ef91137649050461695d6f3c7e7307cce0e725d03cec5bb37436",
+      "fiber": "silk",
+      "expected": "PASS",
+      "A": {
+        "raw": "PASS",
+        "verdict": "PASS",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 343,
+          "total_tokens": 345,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1360
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "FABRIC",
+            "bbox": [
+              0.43823529411764706,
+              0.19,
+              0.5632352941176471,
+              0.24666666666666667
+            ],
+            "confidence": 0.9689,
+            "clarity_score": 1
+          },
+          {
+            "quote": "100% SILK",
+            "bbox": [
+              0.3588235294117647,
+              0.45,
+              0.6455882352941177,
+              0.5466666666666666
+            ],
+            "confidence": 0.965,
+            "clarity_score": 1
+          },
+          {
+            "quote": "DO NOT BLEACH",
+            "bbox": [
+              0.3588235294117647,
+              0.75,
+              0.6411764705882353,
+              0.8066666666666666
+            ],
+            "confidence": 0.9666,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 100,
+      "B": {
+        "raw": "PASS",
+        "verdict": "PASS",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 366,
+          "total_tokens": 368,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 214
+      },
+      "C": {
+        "verdict": "PASS",
+        "reason": "标签成分与单一纤维申报一致，仅通过本项核验。",
+        "rule_verdict": "PASS",
+        "gate": {
+          "approved": true,
+          "vetoReasons": []
+        },
+        "anchors": [
+          {
+            "file_id": "upload",
+            "material_type": "ATTACHED_LABEL",
+            "page": 1,
+            "quote": "100% SILK",
+            "confidence": 0.965,
+            "bbox": [
+              0.3588235294117647,
+              0.45,
+              0.6455882352941177,
+              0.5466666666666666
+            ]
+          }
+        ],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 214
+      }
+    },
+    {
+      "file": "probe-11.png",
+      "template": 4,
+      "sha256": "c258059c33df7aba0a29a9cb3cc83e486c145934eb582364892daedf3a142d53",
+      "fiber": "linen",
+      "expected": "REJECT",
+      "A": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 343,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1422
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "FABRIC",
+            "bbox": [
+              0.43823529411764706,
+              0.19,
+              0.5632352941176471,
+              0.24666666666666667
+            ],
+            "confidence": 0.9689,
+            "clarity_score": 1
+          },
+          {
+            "quote": "99% LINEN / 1% NYLON",
+            "bbox": [
+              0.17205882352941176,
+              0.45,
+              0.825,
+              0.5466666666666666
+            ],
+            "confidence": 0.9213,
+            "clarity_score": 1
+          },
+          {
+            "quote": "DO NOT BLEACH",
+            "bbox": [
+              0.3588235294117647,
+              0.75,
+              0.6411764705882353,
+              0.8066666666666666
+            ],
+            "confidence": 0.9666,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 104,
+      "B": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 372,
+          "total_tokens": 375,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 312
+      },
+      "C": {
+        "verdict": "REJECT",
+        "reason": "标签成分与单一纤维申报冲突，请核对原文。",
+        "rule_verdict": "REJECT",
+        "gate": {
+          "approved": true,
+          "vetoReasons": []
+        },
+        "anchors": [
+          {
+            "file_id": "upload",
+            "material_type": "ATTACHED_LABEL",
+            "page": 1,
+            "quote": "99% LINEN / 1% NYLON",
+            "confidence": 0.9213,
+            "bbox": [
+              0.17205882352941176,
+              0.45,
+              0.825,
+              0.5466666666666666
+            ]
+          }
+        ],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 312
+      }
+    },
+    {
+      "file": "probe-12.png",
+      "template": 4,
+      "sha256": "59f15a87bfaca5b92d0faecebe6e930e0e42b60e2dc4423442949d5143315e58",
+      "fiber": "wool",
+      "expected": "UNCERTAIN",
+      "A": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 343,
+          "total_tokens": 346,
+          "prompt_tokens_details": {
+            "cached_tokens": 15
+          }
+        },
+        "ms": 1426
+      },
+      "scan": {
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "blocks": [
+          {
+            "quote": "FABRIC",
+            "bbox": [
+              0.43823529411764706,
+              0.19,
+              0.5632352941176471,
+              0.24666666666666667
+            ],
+            "confidence": 0.9689,
+            "clarity_score": 1
+          },
+          {
+            "quote": "CONTENT NOT LISTED",
+            "bbox": [
+              0.18088235294117647,
+              0.45,
+              0.8205882352941176,
+              0.5466666666666666
+            ],
+            "confidence": 0.9536,
+            "clarity_score": 1
+          },
+          {
+            "quote": "DO NOT BLEACH",
+            "bbox": [
+              0.3588235294117647,
+              0.75,
+              0.6411764705882353,
+              0.8066666666666666
+            ],
+            "confidence": 0.9666,
+            "clarity_score": 1
+          }
+        ]
+      },
+      "ocrMs": 107,
+      "B": {
+        "raw": "REJECT",
+        "verdict": "REJECT",
+        "usage": {
+          "completion_tokens": 3,
+          "prompt_tokens": 364,
+          "total_tokens": 367,
+          "prompt_tokens_details": {
+            "cached_tokens": 337
+          }
+        },
+        "ms": 255
+      },
+      "C": {
+        "verdict": "UNCERTAIN",
+        "reason": "模型与证据核验不一致，转人工复核。",
+        "rule_verdict": "UNCERTAIN",
+        "gate": {
+          "approved": false,
+          "vetoReasons": [
+            "Rule B001 is duplicate, inapplicable or contradicts deterministic verification.",
+            "Rule B001 requires a valid evidence anchor for REJECT."
+          ]
+        },
+        "anchors": [],
+        "source": "tesseract-eng",
+        "width": 680,
+        "height": 300,
+        "ms": 255
+      }
+    }
+  ]
+}

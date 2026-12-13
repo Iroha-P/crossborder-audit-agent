@@ -1,27 +1,25 @@
-version: "3.9"
-
 services:
   vision-worker:
     build:
-      context: ../services/vision-worker
+      context: ..
+      dockerfile: services/vision-worker/Dockerfile
     container_name: crossborder-vision-worker
     restart: unless-stopped
-    volumes:
-      - ../datasets:/app/datasets:ro
     expose:
       - "8001"
 
   pi-harness:
     build:
       context: ..
-      dockerfile: adapters/huawei-agentarts/Dockerfile.agentarts
+      dockerfile: packages/pi-audit-harness/Dockerfile
     container_name: crossborder-pi-harness
     restart: unless-stopped
     environment:
       - PORT=8000
       - VISION_WORKER_URL=http://vision-worker:8001
     env_file:
-      - .env
+      - path: .env
+        required: false
     depends_on:
       - vision-worker
     expose:
@@ -49,8 +47,8 @@ services:
       - pi-harness
       - web
     ports:
-      - "80:80"
-      - "443:443"
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:443:443"
     environment:
       - DOMAIN=${DOMAIN:-localhost}
     volumes:

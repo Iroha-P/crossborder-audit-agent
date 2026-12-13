@@ -1,0 +1,86 @@
+[
+  {
+    "file": "probe-01.png",
+    "template": 1,
+    "sha256": "5745d5d8091c473fa0768eb3cf3485c726bb9a887c0462f480e88c7258861a71",
+    "fiber": "cotton",
+    "expected": "PASS"
+  },
+  {
+    "file": "probe-02.png",
+    "template": 1,
+    "sha256": "053cc646f6f582d30a0a096ba9bf29cea305ef4bcdec97f57e80d840f899d970",
+    "fiber": "silk",
+    "expected": "REJECT"
+  },
+  {
+    "file": "probe-03.png",
+    "template": 1,
+    "sha256": "1e3135d4709ff62fb851c2dc98a30a67ab3fcb3a4fe664cd1b8bd9b8fc78f2ed",
+    "fiber": "linen",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "file": "probe-04.png",
+    "template": 2,
+    "sha256": "4b84db0370df1bc44efe8f69028ef8e88bbde22edbd53eac07b928019908889a",
+    "fiber": "wool",
+    "expected": "PASS"
+  },
+  {
+    "file": "probe-05.png",
+    "template": 2,
+    "sha256": "44774b022241b09ab9b774f7f02532f65d958ddce533d5be2feadeb2421cb27f",
+    "fiber": "cotton",
+    "expected": "REJECT"
+  },
+  {
+    "file": "probe-06.png",
+    "template": 2,
+    "sha256": "9f3d720a4d7513d00cf67f1d54cb2d2958dcb23d05fbfa73b492a0e36f867b6c",
+    "fiber": "silk",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "file": "probe-07.png",
+    "template": 3,
+    "sha256": "7c1492cde365e5c6b37a6fc0ac17ecbb9ddc47cde115bdd32edbf02039b530c0",
+    "fiber": "linen",
+    "expected": "PASS"
+  },
+  {
+    "file": "probe-08.png",
+    "template": 3,
+    "sha256": "c5c834789ed08dacd481e0ac59e9661e52a19b4c2e57fd87f49b38c716c7c17a",
+    "fiber": "wool",
+    "expected": "REJECT"
+  },
+  {
+    "file": "probe-09.png",
+    "template": 3,
+    "sha256": "1bb63b3090bd7ef8f383974a09806013818414ece595b99e0f9b527d5255de67",
+    "fiber": "cotton",
+    "expected": "UNCERTAIN"
+  },
+  {
+    "file": "probe-10.png",
+    "template": 4,
+    "sha256": "fbbb0721cdc4ef91137649050461695d6f3c7e7307cce0e725d03cec5bb37436",
+    "fiber": "silk",
+    "expected": "PASS"
+  },
+  {
+    "file": "probe-11.png",
+    "template": 4,
+    "sha256": "c258059c33df7aba0a29a9cb3cc83e486c145934eb582364892daedf3a142d53",
+    "fiber": "linen",
+    "expected": "REJECT"
+  },
+  {
+    "file": "probe-12.png",
+    "template": 4,
+    "sha256": "59f15a87bfaca5b92d0faecebe6e930e0e42b60e2dc4423442949d5143315e58",
+    "fiber": "wool",
+    "expected": "UNCERTAIN"
+  }
+]

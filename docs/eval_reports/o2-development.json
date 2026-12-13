@@ -1,0 +1,27 @@
+{
+  "manifest_sha256": "bd5241b86961868c58abd7255cfc0a315511b10f3f0634e7dcf22e3d579127cb",
+  "units": 64,
+  "pages": 93,
+  "rules": 62,
+  "rules_with_examples": 12,
+  "implemented": [
+    "R010",
+    "R014",
+    "R041",
+    "R048"
+  ],
+  "unsupported": 48,
+  "evaluated": 16,
+  "correct": 12,
+  "definite": 8,
+  "evidence_lines": 27,
+  "matched_lines": 21,
+  "incorrect_pass": 0,
+  "annotation_tasks": 3,
+  "annotation_matches": 2,
+  "reference_labels": {
+    "pass": 24,
+    "reject": 28,
+    "ambiguous": 12
+  }
+}

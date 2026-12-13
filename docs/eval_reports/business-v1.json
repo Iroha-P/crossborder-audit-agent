@@ -1,0 +1,57 @@
+{
+  "file_sha256": "25124442d064d64b26f74082d6fa09438d679efc0c183cf28d19064a2b65a265",
+  "inputs_sha256": "d1c3046b9463ccbb0edaf368e6f08c3d5e067a005a89f5a069f1ac959ce44a28",
+  "version": "listing-1",
+  "records": 473,
+  "unique_texts": 240,
+  "primary_reason": {
+    "MATCH": 158,
+    "PART": 130,
+    "MISSING": 78,
+    "VARIANT": 65,
+    "QUALIFIER": 28,
+    "DIFFERENCE": 4,
+    "CATEGORY": 10
+  },
+  "numeric_differences": {
+    "VARIANT": 4,
+    "DIFFERENCE": 4,
+    "CATEGORY": 1,
+    "PART": 1
+  },
+  "code": {
+    "packages/pi-audit-harness/src/listingReview.ts": "4d27ee6a64b26d083bd5d02c06d2289a0aa0570fd0c44241708fba667b269420",
+    "packages/pi-audit-harness/src/labelReview.ts": "4c78d7cbebfdff610cec6d47ea29ebc53d02590cb33b1a235ba6e23bedc07005",
+    "services/vision-worker/app/ocr.py": "7a934d2a98233877f61ec4d5acc1d1dc3b6905059aece8970bb3b76e9db09679"
+  },
+  "labels": [
+    {
+      "id": "white",
+      "sha256": "571271a6a26d04685fea597e1208db4c0a02bfe9c3641fe842a9ea440e52cfbd",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "scope": null,
+      "reason": "标签成分与单一纤维申报一致，仅通过本项核验。"
+    },
+    {
+      "id": "context",
+      "sha256": "da784f3492c4c6f193873cfc54c0feac0b0f2e30232fdc7b2a3f8b5373cd8977",
+      "expected": "UNCERTAIN",
+      "verdict": "UNCERTAIN",
+      "scope": "PART",
+      "reason": "含部位或套装信息，请分开核对面料、里料和不同单件。"
+    },
+    {
+      "id": "range",
+      "sha256": "f3887fc78ca8d6dd74f139788362b8b6cd4c6a9c286933979cef66582f12469b",
+      "expected": "UNCERTAIN",
+      "verdict": "UNCERTAIN",
+      "scope": "VARIANT",
+      "reason": "含色款或变体条件，请核对当前 SKU 与卖点是否对应同一款。"
+    }
+  ],
+  "regression": {
+    "cases": 16,
+    "regressions": 0
+  }
+}

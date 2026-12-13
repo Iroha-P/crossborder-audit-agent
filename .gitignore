@@ -33,3 +33,6 @@ deploy/.env
 tmp/
 logs/
 *.log
+
+# Local evaluation inputs and per-item traces
+/benchmarks/o2/local/

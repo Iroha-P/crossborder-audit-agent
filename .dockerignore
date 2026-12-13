@@ -1,0 +1,15 @@
+.git
+tmp
+logs
+docs
+**/.env*
+**/.venv
+**/node_modules
+**/.next
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/*.docx
+**/*.gguf
+
+benchmarks/o2/local

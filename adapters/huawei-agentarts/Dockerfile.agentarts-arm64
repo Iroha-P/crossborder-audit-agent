@@ -1,16 +1,17 @@
 # Build from the repository root with docker buildx build --platform linux/arm64.
 FROM node:20-alpine
 
-WORKDIR /app
-COPY contracts ./contracts
-COPY rules ./rules
-COPY datasets ./datasets
-COPY packages/pi-audit-harness ./packages/pi-audit-harness
-COPY adapters/huawei-agentarts/runtime.mts ./adapters/huawei-agentarts/runtime.mts
-
 WORKDIR /app/packages/pi-audit-harness
-RUN npm install --include=dev
+COPY packages/pi-audit-harness/package*.json ./
+RUN npm ci --include=dev --no-audit --no-fund
+COPY packages/pi-audit-harness/src ./src
+COPY packages/pi-audit-harness/tsconfig.json ./
+COPY contracts /app/contracts
+COPY rules /app/rules
+COPY datasets/samples /app/datasets/samples
+COPY adapters/huawei-agentarts/runtime.mts /app/adapters/huawei-agentarts/runtime.mts
 
 ENV PORT=8080
 EXPOSE 8080
+USER node
 CMD ["node", "--import", "tsx", "../../adapters/huawei-agentarts/runtime.mts"]

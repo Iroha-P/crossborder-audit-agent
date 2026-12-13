@@ -186,6 +186,8 @@ export default function AuditWorkbenchPage() {
         <div className="app-header-inner">
           <div className="brand"><span className="brand-mark" aria-hidden="true">π</span><span><strong>智审跨境</strong><small>CrossBorder Audit</small></span></div>
           <nav className="workspace-nav" aria-label="工作区">
+            <a href="/listings" style={{ color: "var(--accent)", padding: "8px", whiteSpace: "nowrap" }}>商品预审</a>
+            <a href="/label" style={{ color: "var(--accent)", padding: "8px", whiteSpace: "nowrap" }}>单签核验</a>
             <button type="button" aria-current={view === "audit" ? "page" : undefined} onClick={() => setView("audit")}><Layers size={16} /> 取证工作台</button>
             <button type="button" aria-current={view === "regression" ? "page" : undefined}
               onClick={() => { setOpenedRegression(true); setView("regression"); }}><GitCompare size={16} /> 回归门禁</button>

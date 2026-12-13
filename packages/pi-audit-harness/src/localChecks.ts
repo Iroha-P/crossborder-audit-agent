@@ -103,7 +103,7 @@ function canonicalFiber(name: string): string {
   return name === "flax" ? "linen" : name;
 }
 
-function composition(text: string): Map<string, number> {
+export function composition(text: string): Map<string, number> {
   const values = new Map<string, number>();
   for (const [, before, afterFiber, beforeFiber, after] of text.matchAll(component)) {
     const fiber = canonicalFiber((afterFiber ?? beforeFiber).toLowerCase());

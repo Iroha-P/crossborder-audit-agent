@@ -1,12 +1,14 @@
 """Deterministic local vision and compliance operators for the audit harness."""
 
+import subprocess
 from base64 import b64encode
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 
 from .compliance import Evaluation
 from .crop import save_crop
@@ -14,6 +16,7 @@ from .models import (
     CropRequest, CropResponse, Material, ScanRequest, ScanResponse,
     ToleranceRequest, ToleranceResponse,
 )
+from .ocr import MAX_BYTES, read_image
 from .samples import CaseSamples, SAMPLES_ROOT, SampleError
 
 CROPS_ROOT = Path(__file__).resolve().parents[1] / "crops"
@@ -84,3 +87,20 @@ def check_tolerance(req: ToleranceRequest) -> ToleranceResponse:
     except SampleError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     return Evaluation(req, scans).run()
+
+
+@app.post("/api/v1/vision/ocr")
+async def pixel_ocr(request: Request) -> dict:
+    if request.headers.get("content-type", "").split(";")[0] not in {"image/png", "image/jpeg"}:
+        raise HTTPException(415, "Expected image/png or image/jpeg")
+    data = bytearray()
+    async for chunk in request.stream():
+        if len(data) + len(chunk) > MAX_BYTES:
+            raise HTTPException(413, "Maximum image size is 4 MiB")
+        data.extend(chunk)
+    try:
+        return await run_in_threadpool(read_image, bytes(data))
+    except ValueError as exc:
+        raise HTTPException(422, "Invalid image or dimensions") from exc
+    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        raise HTTPException(503, "OCR unavailable. Manual review required.") from exc

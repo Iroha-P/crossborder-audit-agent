@@ -1,0 +1,25 @@
+.page { max-width:1320px; margin:auto; padding:30px 4vw 70px; overflow-wrap:anywhere }
+.page header,.summary,.actions {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.page a,.line b,.page summary {color:var(--accent);cursor:pointer}
+.page h1{font-size:30px;font-weight:650;margin:32px 0 6px}
+.page h2 {font-size:20px;font-weight:650}
+.page p,.page small {color:var(--muted);margin:10px 0;display:block}
+.page section{min-width:0;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.inputs,.columns {display:grid;grid-template-columns:1fr 2fr 2fr;gap:16px}
+.columns{grid-template-columns:minmax(270px,1fr) 2fr}
+.inputs label,.page pre{min-width:0;overflow:auto}
+.page button,.page input,.page select,.page textarea{background:var(--background);border:1px solid var(--line);border-radius:7px;color:inherit;padding:10px 12px;max-width:100%}
+.inputs input,.inputs textarea{display:block;margin:6px 0;width:100%}
+.actions {justify-content:flex-start;margin-top:12px}
+.actions input{flex:1;min-width:0}
+.actions input[type=file]{max-width:225px}
+.page [role=status],.page .alert{color:#ffd092}
+.page .primary{background:var(--accent);color:#08221d;font-weight:650}
+.page button:hover,.page button[aria-pressed=true]{border-color:var(--accent)}
+.page button[aria-pressed=true]{background:#173435}
+.summary{margin:24px 0 12px}
+.page .queue {padding:10px;max-height:570px;overflow:auto}
+.queue button{width:100%;text-align:left;margin:4px 0}
+.queue small{margin:2px 0}
+.line{margin:12px 0;border-top:1px solid var(--line);padding:4px 0}
+@media(max-width:800px){.inputs,.columns{grid-template-columns:1fr}.page .queue{max-height:200px}.actions input{flex-basis:100%}}

@@ -1,26 +1,18 @@
-# CrossBorder-Audit-Harness (智审跨境)
+# 智审跨境 CrossBorder Audit Harness
 
-**基于开源 `pi` 架构深度改造的跨境电商多模态合规取证与自进化 Agent Harness**  
-*Domain-Specialized Multimodal Agent Harness · Isolated Case Sandbox · Active Visual Zooming · Kernel Guardrail Hooks*
+针对跨境商品申报、标签与检测报告的审核原型。以 CASE-001 为例，纯棉申报与检测报告第 2 页的 4.2% 氨纶冲突。工作台支持查看原文和坐标、切换规则版本、试改规则并回归。
 
----
+## 1. 已验证的能力
 
-## 1. 为什么采用 `pi` + 沙箱 Harness，而非传统 LangGraph / Workflow？
+- [商品预审与补件](docs/BUSINESS_REVIEW.md) 支持输入或批量导入英文标题及卖点，按商品、色款和部位排查成分差异，导出本次处理意见。复测 473 个 Amazon ESCI 商品候选，10 个数字差异需核实。没有独立合规真值。
+- 单签核验保留分行上下文，对里料、颜色例外和证据不足转人工。白底高对比文字单独复查清晰度。
 
-传统预定义有向图（如 LangGraph 固定 DAG）由工程师硬编码死板的节点跳转，无法应对跨境电商 **60+ 条高频变动法规、非标版式多页证书以及局部眩光/微距水洗标的自主复核**。
+- TypeScript 实现 pi 风格工具调用循环。按案隔离证据、规则与临时文件。模型可检索条款、读规则、查看局部放大结果和核对数值。三个 Hook 分别检查结案证据、折叠历史切图、校验规则变更。
+- 16 个合成案件依赖配套标注，确定性回归零退化。LIVE 表示连接服务。模型对照单独运行。
+- 单签核验页 /label 支持直接上传英文成分标签，独立 OCR 只读取图片。在 12 个新合成标签上，本地视觉模型直接判断、加入 OCR、再经比例与结案检查分别匹配预期 8、8、12 个。实拍和跨商品泛化待验证。
+- 华为云适配器已在本地 ARM64 容器通过协议测试。真实知识库命中和云端部署仍待验证。
 
-本项目将现代 Coding Agent（`pi` / Claude Code）的 **Harness Engineering** 范式跨界迁移至多模态风控审核领域，构建了零云厂商锁定的核心运行时（`packages/pi-audit-harness`）：
-
-1. **案件即文件沙箱（Case-as-Filesystem & Lazy Rule Grep）**：
-   每个待审案件挂载为隔离沙箱（只读 `evidence/` 原图与 OCR 候选框索引、按需检索的 `rules/` 法规目录树、可写 `scratch/` 临时切图区）。系统提示词仅常驻百行级 `rules/INDEX.md`，Agent 通过 `grep_rules` 与 `read_sandbox_file` 懒加载条款，零代码泛化至 60+ 条法规。
-2. **多模态主动变焦循环（Active Visual Crop-and-Zoom Loop）**：
-   突破单图一次性 VLM 推理瓶颈：初扫发现水洗标字号过小或机身铭牌局部眩光时，Agent 自主调用 `inspect_visual_region` 对疑似坐标裁切放大与去眩光增强；看清则取证定案，确认像素过曝丢失则审慎输出 `UNCERTAIN`。
-3. **三大进程内确定性生命周期钩子（Kernel Extension Hooks）**：
-   - **`StopGateHook`（无证据一票否决）**：在结案前强制核查每条结论的 `EvidenceAnchor(page, bbox, quote)`、清晰度阈值与混纺算术自洽性；不合规直接阻断结案（Veto Stop）并将校验错误注回下一轮 Loop。
-   - **`MultimodalCompactionHook`（视觉上下文折叠压缩）**：多轮高清裁切取证后，自动将历史消息中的重型 Base64 图像块折叠为轻量 `<VerifiedVisualDigest>` 文本凭证，多轮探查 Token 开销降低 60%+。
-   - **`SopEvolutionGateHook`（抗噪反馈自进化与原子回滚）**：接收审核员批注时，先对照上位法规甄别错误放水建议；修改规则 SOP 后自动触发回归评测集，一旦 `regression_count > 0` 立即在沙箱内原子回滚补丁。
-
----
+参见 [协作入口与参考项目](docs/COLLABORATION.md)、[总体计划](docs/MASTER_PLAN.md)、[复测命令与逐例结果](docs/VALIDATION.md) 和 [平台适配器](adapters/huawei-agentarts/README.md)。
 
 ## 2. 仓库架构（核心与外部平台彻底解耦）
 
@@ -33,27 +25,19 @@ crossborder-audit-agent/
 ├── services/vision-worker/          # 【视觉算子服务 · Python】图像清晰度/眩光评分、高分裁切与 OCR 候选框检测
 ├── apps/web/                        # 【三栏取证工作台 · Next.js】BBox 呼吸灯定位、Harness Loop 轨迹与回归大盘
 ├── datasets/                        # 【合成基准集】16 组虚构跨境商品（包装/水洗标/反光铭牌/证书）生成器
+├── benchmarks/o2/                  # O2 离线教学评测，已实现 4 条进阶规则
 ├── adapters/huawei-agentarts/       # 【可选比赛薄适配层】零侵入包装 /invocations 与 /ping 挂载至华为云 Runtime
 └── docs/                            # MASTER_PLAN.md、面试通关手册 INTERVIEW_PLAYBOOK.md 与团队工单 tasks/
 ```
 
 ---
 
-## 3. 本地快速启动
+## 3. 本地运行
 
-```bash
-# 1. 启动视觉与沙箱计算微服务 (Port 8001)
-cd services/vision-worker
-pip install -r requirements.txt
-uvicorn app.main:app --port 8001 --reload
+从仓库根运行以下命令，启动只绑定本机的独立版，无需云服务或模型密钥。
 
-# 2. 启动核心 pi-audit-harness 运行时服务 (Port 8000, 支持任意 OpenAI 兼容多模态/推理模型)
-cd packages/pi-audit-harness
-npm install
-npm run dev
+~~~sh
+docker compose -f deploy/compose.local.yml up --build -d --wait
+~~~
 
-# 3. 启动 Next.js 三栏审核工作台 (Port 3000, 默认内置 Mock 模式可免后端直接预览)
-cd apps/web
-npm install
-npm run dev
-```
+打开 [商品预审](http://127.0.0.1:13000/listings)、[英文标签核验](http://127.0.0.1:13000/label) 或 [整案工作台](http://127.0.0.1:13000/)。示例自带合成材料，外部文本独立导入。[业务手册](docs/BUSINESS_REVIEW.md) 提供输入样例、复核和导出方式。开发接口包含规则试改能力，请保留本机访问范围。手动分服务运行见 [复测步骤](docs/VALIDATION.md#复测步骤)。
