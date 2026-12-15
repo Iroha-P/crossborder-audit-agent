@@ -1,6 +1,6 @@
 # 智审跨境 CrossBorder Audit Harness
 
-[演示素材与 PPT 提纲](docs/presentation/README.md) · 工作台截图、架构图、两段视频与评测依据
+[产品演示（52 秒）](docs/presentation/assets/product.mp4) · [部署与审单（69 秒）](docs/presentation/assets/deployment.mp4) · [Agent 设计方案](docs/presentation/agent-design.pdf) · [演示素材与评测依据](docs/presentation/README.md)
 
 针对跨境商品申报、标签与检测报告的审核原型。以 CASE-001 为例，纯棉申报与检测报告第 2 页的 4.2% 氨纶冲突。工作台支持查看原文和坐标、切换规则版本、试改规则并回归。
 

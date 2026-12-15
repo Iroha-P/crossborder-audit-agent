@@ -1,6 +1,6 @@
 # EGAgent 智审跨境 · 演示素材
 
-[队友请先打开完整制作提示词（PPT、视频、队内交接）](PROMPTS.md)
+[Agent 设计方案（公开版 PDF）](agent-design.pdf) · [前端设计规范](../FRONTEND_REDESIGN_SPEC.md) · [PPT 与视频制作提示词](PROMPTS.md)
 
 [文稿公开摘编与后续架构、试点设计](BRIEF.md)
 
@@ -21,7 +21,7 @@
 
 ## 视频和证据边界
 
-[产品演示 · 52 秒](assets/product.mp4) ｜ [部署演示 · 69 秒](assets/deployment.mp4)。若 GitHub 无法播放，点文件页的 Download raw file 下载。两段为上一版交卷录像，制作新幻灯片优先用上表截图。
+[产品演示 · 52 秒](assets/product.mp4) ｜ [部署演示 · 69 秒](assets/deployment.mp4)。若 GitHub 无法播放，点文件页的 Download raw file 下载。两段视频与 2026 年 12 月 15 日初赛提交包中的文件一致。
 
 - 部署片开头展示 AgentArts 运行时 Normal，约 00:27 起展示本地验证。健康状态不能证明云端业务请求已成功。知识库拍摄时为 0 B，未接入审单链路。
 - 整案回归使用预标注合成材料和确定性规则。16/16 衡量固定样本的回归表现，不能外推为线上准确率或模型独立调查能力。
