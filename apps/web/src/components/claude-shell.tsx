@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import {
+  ClipboardList,
   GitCompare,
   History,
   Layers,
@@ -14,10 +15,11 @@ import {
 } from "lucide-react";
 import type { CaseEntry, EngineMode, Verdict } from "@/types/audit";
 
-export type NavSection = "audit" | "regression" | "listings" | "label";
+export type NavSection = "audit" | "regression" | "listings" | "label" | "ops";
 
 const navItems = [
   ["audit", "/", "审核工作台", Layers],
+  ["ops", "/ops", "运营工作台", ClipboardList],
   ["listings", "/listings", "商品预审", ListChecks],
   ["label", "/label", "单签核验", ScanLine],
   ["regression", "/#regression", "版本回归", GitCompare],
@@ -151,7 +153,13 @@ export function ClaudeShell({
           ) : (
             <div className="sidebar-mode-note">
               <Radio size={12.5} />
-              <span>{active === "label" ? "Tesseract 英文 OCR" : "本地文本规则预审"}</span>
+              <span>
+                {active === "label"
+                  ? "Tesseract 英文 OCR"
+                  : active === "ops"
+                  ? "本地 SQLite 运营库"
+                  : "本地文本规则预审"}
+              </span>
             </div>
           )}
         </div>

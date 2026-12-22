@@ -22,7 +22,7 @@
 在终端运行下面 3 行，就能在同级建出 3 个独立工作目录，分别拖进 3 个 Codex 窗口同时执行：
 
 ```bash
-cd /Users/iroha-p/Documents/ChatGPT/Project/crossborder-audit-agent
+cd "$(git rev-parse --show-toplevel)"
 git worktree add ../wt-pi-harness -b feat/pi-harness
 git worktree add ../wt-vision-worker -b feat/vision-worker
 git worktree add ../wt-data-web -b feat/data-and-web

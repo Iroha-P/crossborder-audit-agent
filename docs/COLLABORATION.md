@@ -1,4 +1,9 @@
-# 智审跨境协作入口
+# EGAgent 协作说明
+
+v7.1 由 Gemini Neon 辅助实现，Codex 负责独立复测。先看[启动说明](OPS_DEMO.md)和[验收记录](VALIDATION.md)。运营服务使用独立 SQLite 库。内核、规则、评测保护清单的修改应独立复核。公开开发集和缓存保留在本地，禁止提交原件、凭据或内部工单。
+
+## 历史交接 · v6.1
+
 
 2026-12-13 · [主计划 v6.1](MASTER_PLAN.md) 首批已获批，以下分工为建议。当前由本会话 Codex 执行，未调用其他账号代为验收。主线优先完成业务工程，比赛由封存副本处理。先读 [目录规则](../AGENTS.md)、[旧版验收](VALIDATION.md)、[评测协议](EVAL_BENCHMARK_DESIGN.md)和[复核摘要](GEMINI_FEEDBACK.md)。
 

@@ -40,3 +40,15 @@ logs/
 # Private competition materials
 /docs/competition/submissions/本地工作区/
 /docs/competition/submissions/*-EGAgent-*.docx
+
+# Private runtime state and local launcher
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+*.db-wal
+*.db-shm
+*.env.*
+!*.env.example
+/deploy/Start-Interview.command

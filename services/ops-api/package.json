@@ -1,0 +1,18 @@
+{
+  "name": "@crossborder/ops-api",
+  "version": "0.7.1",
+  "private": true,
+  "type": "module",
+  "description": "Local-only SQLite Operations API, O2 replay/live 4-rule service, Skills, SQL/Excel reporting, and pi-audit-harness linkage (v7.1)",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "init-db": "node scripts/init-db.mjs",
+    "reset-db": "node scripts/reset-db.mjs",
+    "start": "node src/server.mjs",
+    "sql-report": "node scripts/run-sql-report.mjs",
+    "export-excel": "node scripts/export-excel.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronUp,
   CircleAlert,
+  ClipboardPlus,
   GitCompare,
   PanelRight,
   PanelRightClose,
@@ -17,6 +18,7 @@ import { EvidencePane, type EvidenceSelection } from "@/components/evidence";
 import { EditorialReport, ThinkingBlock, VersionPair } from "@/components/audit-panels";
 import { RegressionDashboard } from "@/components/regression";
 import { executeAudit, fetchCases, getMockAudit, mockCases } from "@/lib/api";
+import { linkExistingKernelRun } from "@/lib/opsApi";
 import type {
   AuditRequest,
   AuditResponse,
@@ -126,6 +128,8 @@ function AuditRunView({
   const [showAllDecl, setShowAllDecl] = useState(false);
   const [busy, setBusy] = useState(!initial);
   const [error, setError] = useState<string>();
+  const [opsLinking, setOpsLinking] = useState(false);
+  const [opsNotice, setOpsNotice] = useState<{ ticketId?: string; runId?: string; error?: string }>();
 
   const alternate: RuleVersion = version === "v2.0" ? "v1.0" : "v2.0";
   const steps = result ? [...result.agent_trace].sort((a, b) => a.step_order - b.step_order) : [];
@@ -258,6 +262,34 @@ function AuditRunView({
         原件
       </button>
 
+      {mode === "live" && result && !busy && (
+        <button
+          type="button"
+          className="claude-btn-quiet"
+          disabled={opsLinking}
+          onClick={async () => {
+            setOpsLinking(true);
+            setOpsNotice(undefined);
+            try {
+              const linked = await linkExistingKernelRun({
+                audit_request: { ...input, rule_version: version },
+                audit_response: result,
+              });
+              setOpsNotice({ ticketId: linked.ticket_id, runId: linked.run_id });
+            } catch (err) {
+              setOpsNotice({
+                error: `运营服务未启动或暂不可达，原工作台不受影响（${err instanceof Error ? err.message : "连接失败"}）`,
+              });
+            } finally {
+              setOpsLinking(false);
+            }
+          }}
+        >
+          <ClipboardPlus size={13.5} />
+          {opsLinking ? "建单中…" : "转运营工单"}
+        </button>
+      )}
+
       <button
         type="button"
         className="claude-btn-ink"
@@ -333,6 +365,22 @@ function AuditRunView({
           {error && (
             <div className="error-banner" role="alert">
               <CircleAlert size={15} /> 审计请求失败 · {error}
+            </div>
+          )}
+
+          {opsNotice?.ticketId && (
+            <div className="empty-state" role="status">
+              已按本次真实运行 <span className="mono">{opsNotice.runId}</span> 创建关联工单{" "}
+              <strong>{opsNotice.ticketId}</strong>。
+              <a href={`/ops?ticket=${encodeURIComponent(opsNotice.ticketId)}`} style={{ color: "var(--brand)", fontWeight: 600 }}>
+                前往运营工作台打开同一运行证据
+              </a>
+            </div>
+          )}
+
+          {opsNotice?.error && (
+            <div className="empty-state" role="status">
+              <CircleAlert size={14} /> {opsNotice.error}
             </div>
           )}
 

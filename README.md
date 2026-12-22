@@ -1,4 +1,34 @@
-# 智审跨境 CrossBorder Audit Harness
+# EGAgent · 跨境电商商品审核与商家运营工作台
+
+商家申报 EDU-753，包装上确实印了这个编号，为什么还会被驳回？打开运营工单 TKT-R010-001，查看同一张包装上的两个字段。主型号是 EDU-268，EDU-753 是兼容型号。运营人员可据此编辑答复、关联 FAQ，并把重复问题归入申报表单的改进需求。
+
+| 入口 | 可复现的操作 |
+| --- | --- |
+| [运营工作台](docs/OPS_DEMO.md) `/ops` | 图片取证、工单分诊、补件版本、跨 SKU 拦截、需求跟踪、SQL 周报和 Excel 导出 |
+| [审核工作台](docs/BUSINESS_REVIEW.md) `/` | 运行合成案例、查看审核运行轨迹、关联工单、版本回归与规则回滚。支持单签和批量文案预审 |
+| [评测说明](benchmarks/o2/README.md) | 区分离线回放、基于缓存 OCR 的四规则执行、未支持单元和手填演练 |
+
+## 复现 v7.1 运营演示
+
+使用 macOS、Swift 编译器与 Vision、Python 3.10+、Node.js 24 和 npm。仅在有权使用[公开教学快照](https://github.com/xiaoyanhhh/O2_AI-----_---/tree/c5f5477abef3078986c8f77989da7a5463cb9154)时下载。仓库不分发原始题包、OCR 缓存或数据库。在全新克隆根目录执行以下命令。脚本按固定清单校验文件，只运行本仓库的处理代码。已有 local 目录时停止以保护本地数据。
+
+```bash
+mkdir -p tmp
+curl -fL https://codeload.github.com/xiaoyanhhh/O2_AI-----_---/zip/c5f5477abef3078986c8f77989da7a5463cb9154 -o tmp/o2.zip
+bash benchmarks/o2/reproduce.sh "$PWD/tmp/o2.zip"
+npm ci --prefix packages/pi-audit-harness
+npm ci --prefix apps/web
+(cd packages/pi-audit-harness && npm test)
+node --test services/ops-api/test/*.test.mjs
+bash deploy/Start-Demo.command
+```
+
+打开 [运营台](http://127.0.0.1:19710/ops) 或 [审核台](http://127.0.0.1:19710/)。启动器仅绑定本机，保留终端窗口，Ctrl+C 停止。可选的单签 OCR 依赖本地 Docker 视觉镜像，可在启动前执行 `docker compose -f deploy/compose.local.yml build vision`。不使用 O2 数据时，可直接按下方 Docker 说明运行原有审核功能。
+
+**数据与模型边界**　64 个公开教学单元中 16 个支持执行，其余 48 个单列。28 个咨询场景和 10 个测算 SKU 均为模拟。整案 CASE-001 使用合成预标注。启动器固定使用确定性审核和模板分诊，周报按 SQL 结果生成。未验证生产环境效果或模型相对增益。详见[验收记录](docs/VALIDATION.md)。
+
+## 早期审核原型与演示
+
 
 [产品演示（52 秒）](docs/presentation/assets/product.mp4) · [部署与审单（69 秒）](docs/presentation/assets/deployment.mp4) · [Agent 设计方案](docs/presentation/agent-design.pdf) · [演示素材与评测依据](docs/presentation/README.md)
 

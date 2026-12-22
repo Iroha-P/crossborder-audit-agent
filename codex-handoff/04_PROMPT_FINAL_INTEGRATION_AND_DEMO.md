@@ -1,6 +1,6 @@
 # 提示词 04：三路合流验收 & 12.15 初赛 Demo 端到端联调（交给任一 Codex Plus）
 
-> **使用方式**：等 `feat/pi-harness`、`feat/vision-worker`、`feat/data-and-web` 三条分支都跑完验收并合并回 `main` 后，在主仓库 `/Users/iroha-p/Documents/ChatGPT/Project/crossborder-audit-agent` 发给任一 Codex Plus 执行最终端到端联调。
+> **使用方式**：等 `feat/pi-harness`、`feat/vision-worker`、`feat/data-and-web` 三条分支都跑完验收并合并回 `main` 后，在主仓库根目录 发给任一 Codex Plus 执行最终端到端联调。
 
 ---
 

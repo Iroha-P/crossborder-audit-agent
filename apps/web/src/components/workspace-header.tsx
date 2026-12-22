@@ -1,10 +1,11 @@
-import { GitCompare, History, Layers, ListChecks, Radio, ScanLine, ShieldCheck } from "lucide-react";
+import { ClipboardList, GitCompare, History, Layers, ListChecks, Radio, ScanLine, ShieldCheck } from "lucide-react";
 import type { EngineMode } from "@/types/audit";
 
-type Section = "audit" | "regression" | "listings" | "label";
+type Section = "audit" | "regression" | "listings" | "label" | "ops";
 
 const tabs = [
   ["audit", "/", "审核工作台", Layers],
+  ["ops", "/ops", "运营工作台", ClipboardList],
   ["listings", "/listings", "商品预审", ListChecks],
   ["label", "/label", "单签核验", ScanLine],
   ["regression", "/#regression", "版本回归", GitCompare],
